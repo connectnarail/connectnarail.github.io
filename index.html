@@ -301,9 +301,10 @@
     .photo-add-chip {
       position: absolute; bottom: 8px; right: 8px; z-index: 5;
       padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
-      background: rgba(8, 20, 18, 0.74); color: #F7F5F0;
-      border: 1px solid rgba(255,255,255,0.25); backdrop-filter: blur(6px);
+      background: rgba(8, 20, 18, 0.78); color: #F7F5F0;
+      border: 1px solid rgba(255,255,255,0.28); backdrop-filter: blur(6px);
       display: inline-flex; align-items: center; gap: 4px;
+      cursor: pointer; transition: background 0.18s, color 0.18s;
     }
     .photo-add-chip:hover { background: var(--gold); color: #0B2A26; border-color: var(--gold); }
 
@@ -531,33 +532,33 @@
       font-size: 12.5px; color: rgba(247,245,240,0.88);
     }
 
-    .rep-search-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
-    .rep-search-input {
-      flex: 1; min-width: 220px; min-height: 44px; padding: 0 16px;
-      border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.08); color: #F7F5F0; font-size: 14px;
+    /* Separated Category Group Headers inside Directory */
+    .dir-group-block { grid-column: 1 / -1; margin-top: 18px; }
+    .dir-group-block:first-child { margin-top: 0; }
+    .dir-group-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; border-radius: 14px;
+      background: rgba(255,255,255,0.07); border-left: 4px solid var(--gold);
+      margin-bottom: 12px;
     }
-    .rep-search-input::placeholder { color: rgba(247,245,240,0.58); }
-    .rep-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 20px; }
-    @media (min-width: 680px) { .rep-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1040px) { .rep-grid { grid-template-columns: repeat(3, 1fr); } }
-    .rep-card {
-      background: rgba(255,255,255,0.055);
-      border: 1px solid rgba(255,255,255,0.13);
-      border-radius: 18px; padding: 18px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      transition: background 0.18s, border-color 0.18s;
-    }
-    .rep-card:hover { background: rgba(255,255,255,0.095); border-color: rgba(218,148,82,0.50); }
-    .dir-thumb {
-      width: 100%; height: 140px; border-radius: 12px; overflow: hidden;
-      position: relative; background: #0E342E; margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .dir-thumb svg.thumb-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .dir-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+    .dir-group-title { font-size: 15px; font-weight: 700; color: #FBF9F4; margin: 0; }
+    .dir-group-subgrid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 680px) { .dir-group-subgrid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1040px) { .dir-group-subgrid { grid-template-columns: repeat(3, 1fr); } }
 
-    /* News, Notices & Events */
+    .dir-quick-cats {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 22px;
+    }
+    @media (min-width: 900px) { .dir-quick-cats { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+    .dir-qcat {
+      text-align: left; padding: 14px 16px; border-radius: 16px;
+      background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.14);
+      color: #F7F5F0; transition: all 0.18s ease;
+    }
+    .dir-qcat:hover { background: rgba(255,255,255,0.10); border-color: rgba(218,148,82,0.55); }
+    .dir-qcat.active { background: rgba(196,125,59,0.22); border-color: var(--gold); }
+    .dir-qcat-count { font-size: 1.2rem; font-weight: 700; color: var(--gold); line-height: 1.2; }
+    .dir-qcat-lbl { font-size: 13px; font-weight: 600; margin-top: 4px; }
     .news-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
     @media (min-width: 820px) { .news-grid { grid-template-columns: repeat(3, 1fr); } }
     .news-card {
@@ -750,6 +751,44 @@
       #printStage { display: block !important; color: #111 !important; font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif; }
       #printStage table { border-collapse: collapse; width: 100%; font-size: 12px; }
       #printStage th, #printStage td { border: 1px solid #333; padding: 6px 10px; }
+    }
+
+    /* ============================================================
+       MOBILE UI / UX OPTIMIZATIONS (< 768px)
+       ============================================================ */
+    @media (max-width: 767px) {
+      body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+      .nav-shell { top: 8px; padding: 0 8px; }
+      .nav-bar { height: 54px; padding: 0 8px 0 10px; gap: 6px; }
+      .brand svg { width: 30px; height: 30px; }
+      #navBrandTitle { font-size: 13px; }
+      .brand-sub { display: none; }
+      .lang-pill button { padding: 3px 7px; font-size: 11px; min-height: 26px; }
+      .icon-btn { width: 34px; height: 34px; }
+      #navSosBtn { min-height: 34px; padding: 0 10px; font-size: 11.5px; }
+      .hero-wrap { padding: 70px 8px 10px; }
+      .hero-canvas { min-height: 490px; border-radius: 22px; }
+      .hero-content { padding: 26px 16px 20px; }
+      .hero-search { min-height: 48px; padding: 4px 6px 4px 14px; }
+      .hero-pulse { margin: 0 14px 16px; padding: 10px 12px; font-size: 11px; gap: 8px; }
+      .section-pad { padding: 42px 0; }
+      .teal-band { padding: 52px 0; }
+      /* Smooth horizontal swipe for filter pills & tabs on mobile */
+      .pill-row, .dir-main-tabs, .rep-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+      .pill-row::-webkit-scrollbar, .dir-main-tabs::-webkit-scrollbar, .rep-tabs::-webkit-scrollbar { display: none; }
+      .pill, .dir-main-tab, .rep-tab { flex-shrink: 0; }
+      .dir-thumb { height: 152px; }
+      .photo-add-chip { padding: 6px 11px; font-size: 11px; }
+      .watch-shell { padding: 16px; }
+      .contact-card { padding: 22px; }
+      .contact-email-box { padding: 16px; }
+      #leafletMap { height: 320px; }
     }
   </style>
 </head>
@@ -1005,7 +1044,8 @@
           </div>
         </div>
 
-        <div class="dir-main-tabs" id="dirMainTabs"></div>
+        <div class="dir-quick-cats" id="dirQuickCats"></div>
+        <div class="dir-main-tabs" id="dirMainTabs" style="display:none;"></div>
         <div class="rep-tabs" id="dirUpTabs"></div>
         <div class="rep-tabs" id="dirSubTabs" style="margin-top:8px;"></div>
         <div id="dirSummaryStrip"></div>
@@ -1253,6 +1293,15 @@
           <polygon points="200,36 278,72 200,104 122,72" fill="rgba(218,148,82,0.34)" stroke="#DA9452" stroke-width="1.6"/>
           <path d="M150 84 v26 q50 22 100 0 v-26" fill="rgba(247,245,240,0.10)" stroke="rgba(247,245,240,0.35)" stroke-width="1.4"/>
           <text x="200" y="154" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(247,245,240,0.82)">${safeLbl}</text>
+        </svg>`;
+      }
+      if (kind === 'govt') {
+        return `<svg class="thumb-art" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#103932"/><stop offset="100%" stop-color="#071E1B"/></linearGradient></defs>
+          <rect width="400" height="180" fill="url(#gg)"/>
+          <circle cx="320" cy="40" r="80" fill="#1D7A56" opacity="0.24"/>
+          <path d="M125 110 H275 V120 H125 Z M140 110 V72 H156 V110 Z M182 110 V72 H198 V110 Z M224 110 V72 H240 V110 Z M120 72 L200 34 L280 72 Z" fill="rgba(218,148,82,0.30)" stroke="#DA9452" stroke-width="1.4"/>
+          <text x="200" y="154" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(247,245,240,0.86)">${safeLbl}</text>
         </svg>`;
       }
       if (kind === 'business' || kind === 'food') {
@@ -2096,6 +2145,21 @@
       return null;
     }
 
+    // Default fallback imagery for cards without a custom/specific Wikimedia photo yet
+    function getFallbackPhoto(kind, upazila) {
+      if (kind === 'govt') {
+        return upazila === 'lohagara'
+          ? { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Madhumati_River.jpg?width=700', credit: 'প্রতীকী ছবি: লোহাগড়া · আপনার ছবি দিন' }
+          : upazila === 'kalia'
+          ? { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sun_in_Madhumati.jpg?width=700', credit: 'প্রতীকী ছবি: কালিয়া · আপনার ছবি দিন' }
+          : { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/River_Chitra.jpg?width=700', credit: 'প্রতীকী ছবি: নড়াইল সদর · আপনার ছবি দিন' };
+      }
+      if (kind === 'education') {
+        return { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Narail_Government_Victoria_College.jpg?width=700', credit: 'প্রতীকী ছবি: নড়াইল শিক্ষা · আপনার ছবি দিন' };
+      }
+      return null;
+    }
+
     function compressImageFile(file, maxW = 1100, quality = 0.78) {
       return new Promise((resolve, reject) => {
         if (!file || !file.type.startsWith('image/')) return reject('Invalid image');
@@ -2630,6 +2694,27 @@
     }
 
     function renderDirTabs() {
+      const eduCount = state.data.education.length;
+      const healthCount = state.data.health.length;
+      const govtCount = state.data.reps.length;
+      const bizCount = state.data.businesses.length;
+      const quickCats = [
+        ['education', eduCount, t('স্কুল, কলেজ ও প্রাথমিক', 'Schools & Colleges'), t('কলেজ · মাধ্যমিক · প্রাইমারি · মাদ্রাসা', 'Colleges · High · Primary')],
+        ['health', healthCount, t('হাসপাতাল ও ক্লিনিক', 'Hospitals & Clinics'), t('সরকারি · বেসরকারি · ডায়াগনস্টিক', 'Govt · Private · Diagnostic')],
+        ['govt', govtCount, t('ইউনিয়ন পরিষদ ও সরকারি', 'Unions & Govt'), t('৩৯ ইউনিয়ন · পৌরসভা · থানা', '39 Unions · Police · Admin')],
+        ['business', bizCount, t('বাজার, কৃষি ও রেল-বাস', 'Markets & Transit'), t('রসমলাই · হাট · রেল ও বাস', 'Sweets · Haats · Rail & Bus')]
+      ];
+      const qcEl = document.getElementById('dirQuickCats');
+      if (qcEl) {
+        qcEl.innerHTML = quickCats.map(c => `
+          <button class="dir-qcat ${state.dirTab===c[0]?'active':''}" onclick="switchDirectory('${c[0]}')">
+            <div class="dir-qcat-count num">${c[1]}+</div>
+            <div class="dir-qcat-lbl">${c[2]}</div>
+            <div class="text-xs" style="color:rgba(247,245,240,0.68);margin-top:2px;">${c[3]}</div>
+          </button>
+        `).join('');
+      }
+
       const mainTabs = [
         ['education', IC.grad, t('শিক্ষা (প্রাইমারি, স্কুল ও কলেজ)', 'Education (All)')],
         ['health', IC.steth, t('হাসপাতাল, ক্লিনিক ও ডায়াগনস্টিক', 'Hospitals & Clinics')],
@@ -2710,12 +2795,12 @@
     }
 
     function renderDirThumb(item, kind, fallbackLbl) {
-      const pic = getItemPhoto(item);
+      const pic = getItemPhoto(item) || getFallbackPhoto(kind, item.upazila);
       return `
         <div class="dir-thumb">
           ${themeSvgArt(kind, fallbackLbl)}
           ${pic && !state.lowData ? `<img class="card-remote-img" src="${esc(pic.url)}" alt="${esc(fallbackLbl)}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgErr(this)" /><span class="photo-credit" style="top:8px;right:8px;">${esc(pic.credit)}</span>` : ''}
-          <button class="photo-add-chip" onclick="event.stopPropagation();quickUploadPhoto('${esc(item.id)}','${esc(fallbackLbl)}')">${IC.camera} ${t('নিজস্ব ছবি দিন','Add Photo')}</button>
+          <button class="photo-add-chip" onclick="event.stopPropagation();quickUploadPhoto('${esc(item.id)}','${esc(fallbackLbl)}')">${IC.camera} ${t('ছবি যোগ করুন','Add Photo')}</button>
         </div>
       `;
     }
@@ -2724,6 +2809,26 @@
       const q = (document.getElementById('dirSearch')?.value || '').trim().toLowerCase();
       let rows = [];
       let html = '';
+
+      const renderGrouped = (items, groupOrder, cardFn) => {
+        const grouped = [];
+        groupOrder.forEach(g => {
+          const gItems = items.filter(g.match);
+          if (!gItems.length) return;
+          grouped.push(`
+            <div class="dir-group-block">
+              <div class="dir-group-head">
+                <h3 class="dir-group-title">${g.title}</h3>
+                <span class="tag tag-teal-glass num">${gItems.length}</span>
+              </div>
+              <div class="dir-group-subgrid">
+                ${gItems.map(cardFn).join('')}
+              </div>
+            </div>
+          `);
+        });
+        return grouped.join('');
+      };
 
       if (state.dirTab === 'education') {
         rows = state.data.education.filter(e => {
@@ -2740,7 +2845,7 @@
           primary: t('সরকারি প্রাথমিক','Govt Primary'), private_primary: t('বেসরকারি/কেজি','Private/KG'), madrasa: t('কারিগরি/মাদ্রাসা','Tech/Madrasa')
         }[tp] || tp);
 
-        html = rows.slice(0, state.dirLimit).map(e => `
+        const eduCard = e => `
           <div class="rep-card">
             <div>
               ${renderDirThumb(e, 'education', t(e.bn, e.en))}
@@ -2758,7 +2863,18 @@
               <button class="btn btn-glass btn-xs" onclick="openReportDrawer('${esc(e.bn)}')">${IC.flag}</button>
             </div>
           </div>
-        `).join('');
+        `;
+
+        const visible = rows.slice(0, state.dirLimit);
+        html = state.dirSub === 'all' && !q
+          ? renderGrouped(visible, [
+              { title: t('🎓 কলেজসমূহ', '🎓 Colleges'), match: x => x.type === 'college' },
+              { title: t('🏫 মাধ্যমিক বিদ্যালয় (সরকারি ও বেসরকারি)', '🏫 Secondary Schools'), match: x => x.type === 'secondary' || x.type === 'school' },
+              { title: t('📚 সরকারি প্রাথমিক বিদ্যালয়', '📚 Govt Primary Schools'), match: x => x.type === 'primary' },
+              { title: t('✏️ বেসরকারি প্রাথমিক ও কিন্ডারগার্টেন', '✏️ Private & Kindergartens'), match: x => x.type === 'private_primary' },
+              { title: t('🏛️ কারিগরি ও মাদ্রাসা', '🏛️ Technical & Madrasa'), match: x => x.type === 'madrasa' }
+            ], eduCard)
+          : visible.map(eduCard).join('');
       }
       else if (state.dirTab === 'health') {
         rows = state.data.health.filter(h => {
@@ -2775,7 +2891,7 @@
           clinic: t('ক্লিনিক','Clinic'), diagnostic: t('ডায়াগনস্টিক','Diagnostic'), ambulance: t('জরুরি অ্যাম্বুলেন্স','Ambulance')
         }[tp] || tp);
 
-        html = rows.slice(0, state.dirLimit).map(h => `
+        const healthCard = h => `
           <div class="rep-card">
             <div>
               ${renderDirThumb(h, 'health', t(h.bn, h.en))}
@@ -2795,7 +2911,17 @@
               <button class="btn btn-glass btn-xs" onclick="openReportDrawer('${esc(h.bn)}')">${IC.flag}</button>
             </div>
           </div>
-        `).join('');
+        `;
+
+        const visible = rows.slice(0, state.dirLimit);
+        html = state.dirSub === 'all' && !q
+          ? renderGrouped(visible, [
+              { title: t('🏥 সরকারি হাসপাতাল ও স্বাস্থ্যকেন্দ্র', '🏥 Govt Hospitals & Centers'), match: x => x.type === 'govt' },
+              { title: t('➕ বেসরকারি হাসপাতাল ও ক্লিনিক', '➕ Private Hospitals & Clinics'), match: x => x.type === 'private' || x.type === 'clinic' },
+              { title: t('🔬 ডায়াগনস্টিক সেন্টার', '🔬 Diagnostic Centers'), match: x => x.type === 'diagnostic' },
+              { title: t('🚑 জরুরি অ্যাম্বুলেন্স', '🚑 Emergency Ambulance'), match: x => x.type === 'ambulance' }
+            ], healthCard)
+          : visible.map(healthCard).join('');
       }
       else if (state.dirTab === 'govt') {
         rows = state.data.reps.filter(o => {
@@ -2807,9 +2933,11 @@
           if (q && !`${o.unit} ${o.role} ${o.name} ${o.phone} ${o.address||''}`.toLowerCase().includes(q)) return false;
           return true;
         });
-        html = rows.slice(0, state.dirLimit).map(o => `
+
+        const govtCard = o => `
           <div class="rep-card">
             <div>
+              ${renderDirThumb(o, 'govt', o.unit)}
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs" style="color:var(--gold);font-weight:600;">${upName(o.upazila)}</span>
                 <span class="tag tag-emerald">${IC.shield} ${t('যাচাইকৃত','Verified')}</span>
@@ -2827,7 +2955,18 @@
               <button class="btn btn-glass btn-xs" onclick="openReportDrawer('${esc(o.unit)}')">${IC.flag}</button>
             </div>
           </div>
-        `).join('');
+        `;
+
+        const visible = rows.slice(0, state.dirLimit);
+        html = state.dirSub === 'all' && !q
+          ? renderGrouped(visible, [
+              { title: t('🏛️ জেলা ও উপজেলা প্রশাসন', '🏛️ District & Upazila Admin'), match: x => x.cat === 'admin' },
+              { title: t('🏙️ পৌরসভা কার্যালয়', '🏙️ Municipalities'), match: x => x.cat === 'pourashava' },
+              { title: t('🚓 থানা ও পুলিশ প্রশাসন', '🚓 Police Stations'), match: x => x.cat === 'police' },
+              { title: t('⚖️ আদালত, ফায়ার সার্ভিস ও ডাকঘর', '⚖️ Court, Fire & Post'), match: x => ['fire','court','post'].includes(x.cat) },
+              { title: t('🏡 ইউনিয়ন পরিষদসমূহ (৩৯টি)', '🏡 Union Parishads (39)'), match: x => x.cat === 'union' }
+            ], govtCard)
+          : visible.map(govtCard).join('');
       }
       else {
         rows = state.data.businesses.filter(b => {
