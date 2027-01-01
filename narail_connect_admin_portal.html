@@ -83,7 +83,7 @@
           </div>
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-goldLight"></span>
-            <span>Admin Portal: <strong class="text-parchment">connect.narail.workers.dev/admin.html</strong></span>
+            <span>Admin Portal: <strong class="text-parchment">connectnarail.github.io/admin.html</strong></span>
           </div>
         </div>
 
@@ -238,7 +238,7 @@
         <div class="flex items-center justify-between gap-2 mb-2.5">
           <div class="min-w-0">
             <div id="sideUserRole" class="font-bold text-xs text-goldLight truncate">Super Admin</div>
-            <div class="text-[10px] text-parchment/60 truncate">connect.narail.workers.dev/admin.html</div>
+            <div class="text-[10px] text-parchment/60 truncate">connectnarail.github.io/admin.html</div>
           </div>
           <a href="https://connectnarail.github.io/" target="_blank" rel="noopener" title="Open Live Main Site"
              class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white/10 hover:bg-white/20 transition shrink-0">
@@ -295,8 +295,8 @@
       <!-- Production Security Reminder Bar (Dismissible) -->
       <div id="secNotice" class="mx-4 sm:mx-6 mt-4 p-3 rounded-2xl bg-goldBrand/10 border border-goldBrand/30 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2">
-          <span class="font-bold text-copper dark:text-goldLight">ক্রস-ডোমেইন সিঙ্ক সতর্কতা:</span>
-          <span class="text-ink dark:text-[#F0ECE3]">মূল সাইট (<code>connectnarail.github.io</code>) ও অ্যাডমিন সাইট (<code>connect.narail.workers.dev</code>) আলাদা ডোমেইন হওয়ায় ব্রাউজারের <code>localStorage</code> স্বয়ংক্রিয়ভাবে সিঙ্ক হবে না। লাইভ সিঙ্কের জন্য <strong>Cloudflare D1 API</strong> যুক্ত করুন অথবা দুটি ফাইলই একই ডোমেইনে রাখুন।</span>
+          <span class="font-bold text-copper dark:text-goldLight">সিঙ্ক তথ্য:</span>
+          <span class="text-ink dark:text-[#F0ECE3]">মূল সাইট (<code>connectnarail.github.io</code>) ও অ্যাডমিন সাইট (<code>connectnarail.github.io/admin.html</code>) একই ডোমেইনে থাকলে আপনার ব্রাউজারের <code>localStorage</code> সরাসরি সিঙ্ক হবে। সব ভিজিটরের জন্য রিয়েল-টাইম ডেটা শেয়ার করতে ভবিষ্যতে <strong>Cloudflare D1 API</strong> যুক্ত করুন।</span>
         </div>
         <button onclick="document.getElementById('secNotice').classList.add('hidden')" class="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-black/20 hover:bg-white font-semibold shrink-0">বুঝেছি</button>
       </div>
@@ -321,7 +321,7 @@
     const STORE_KEY = 'narail_connect_platform_v3';
     const ADMIN_SETTINGS_KEY = 'narail_connect_admin_settings_v1';
     const MAIN_SITE_URL = 'https://connectnarail.github.io/';
-    const ADMIN_SITE_URL = 'https://connect.narail.workers.dev/admin.html';
+    const ADMIN_SITE_URL = 'https://connectnarail.github.io/admin.html';
     const isMainSiteOrigin = () => window.location.origin === 'https://connectnarail.github.io';
     const ADMIN_ROLES = ['Super Admin', 'Admin', 'Editor', 'Moderator'];
 
@@ -2127,7 +2127,7 @@
           <!-- Cloudflare Worker Deployment Card -->
           <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm space-y-3">
             <h2 class="font-bold text-base">${t('লাইভ লিংক ও ডিপ্লয়মেন্ট নোট', 'Live Links & Deploy')}</h2>
-            <p class="text-xs text-inkMuted">${t('বর্তমান মূল সাইট GitHub Pages-এ এবং অ্যাডমিন Cloudflare Workers-এ আলাদা ডোমেইনে আছে। রিয়েল-টাইম ডেটা সিঙ্কের জন্য Worker API-তে CORS হিসেবে https://connectnarail.github.io অনুমোদন দিন অথবা admin.html ফাইলটিও GitHub Pages-এ রাখুন।', 'Your main site (GitHub Pages) and admin (Cloudflare Workers) are on separate origins. Enable CORS for https://connectnarail.github.io on your future Worker D1 API, or host both on the same domain.')}</p>
+            <p class="text-xs text-inkMuted">${t('মূল সাইট ও অ্যাডমিন সাইট উভয়ই GitHub Pages-এ (একই ডোমেইনে) রাখলে আপনার নিজস্ব ব্রাউজারে ডেটা সরাসরি সিঙ্ক হবে। সবার জন্য মাল্টি-ইউজার লাইভ ডেটা সিঙ্ক ও আসল নিরাপত্তার জন্য ভবিষ্যতে Cloudflare Workers + D1 API যুক্ত করুন।', 'Hosting both Main and Admin on GitHub Pages enables same-origin sync in your browser. For multi-user live sync and server-side security, add a Cloudflare Workers + D1 API later.')}</p>
             <div class="p-3 rounded-xl bg-tealBrand text-parchment text-[11px] font-mono overflow-x-auto"><pre>${esc(wranglerSnippet)}</pre></div>
             <div class="flex flex-wrap gap-2">
               <button onclick="copyText(${JSON.stringify(wranglerSnippet)}, 'wrangler.jsonc কপি হয়েছে')" class="px-3.5 py-2 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold">Copy wrangler.jsonc</button>
@@ -2295,7 +2295,7 @@
             <div class="bg-goldBrand/10 border border-goldBrand/30 rounded-2xl p-4 text-xs space-y-1.5">
               <div class="font-bold text-copper dark:text-goldLight">${t('প্রোডাকশন নিরাপত্তা চেকলিস্ট', 'Production Security Checklist')}</div>
               <ul class="list-disc pl-4 space-y-1 text-inkMuted dark:text-[#CBD5E1]">
-                <li>Cloudflare Dashboard → Zero Trust → Access এ গিয়ে <code>connect.narail.workers.dev/admin.html</code> লক করুন।</li>
+                <li>GitHub Pages সবার জন্য উন্মুক্ত—ভবিষ্যতে <code>admin.html</code> Cloudflare Workers-এ সরিয়ে <strong>Zero Trust → Access</strong> দিয়ে লক করুন।</li>
                 <li>ইমেইল OTP দিয়ে শুধু অনুমোদিত অ্যাডমিনদের প্রবেশাধিকার দিন।</li>
                 <li>মাল্টি-ইউজার লাইভ সিঙ্কের জন্য Cloudflare D1 ডেটাবেস যুক্ত করুন।</li>
               </ul>
