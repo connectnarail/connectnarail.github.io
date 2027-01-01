@@ -79,39 +79,79 @@
         <div class="relative z-10 mt-8 pt-5 border-t border-white/15 space-y-2 text-[11px] text-parchment/75">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span>Worker Target: <strong class="text-parchment">connect.narail.workers.dev</strong></span>
+            <span>Main Site: <strong class="text-parchment">connectnarail.github.io</strong></span>
           </div>
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-goldLight"></span>
-            <span>Sync Key: <code class="text-goldLight">narail_connect_platform_v3</code></span>
+            <span>Admin Portal: <strong class="text-parchment">connect.narail.workers.dev/admin.html</strong></span>
           </div>
         </div>
 
-        <!-- Decorative river wave SVG -->
-        <svg class="absolute -bottom-6 -right-10 w-72 opacity-15 pointer-events-none" viewBox="0 0 240 160" fill="none" aria-hidden="true">
-          <path d="M0 100 Q60 60 120 100 T240 100 V160 H0 Z" fill="#C47D3B"/>
-          <path d="M0 120 Q60 85 120 120 T240 120 V160 H0 Z" fill="#F7F5F0"/>
+        <!-- Subtle decorative arc -->
+        <svg class="absolute -bottom-16 -right-16 w-64 h-64 text-white/5 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <circle cx="100" cy="100" r="80" stroke="currentColor" stroke-width="24"/>
         </svg>
       </div>
 
-      <!-- Login Form / Right Panel -->
-      <div class="md:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
-        <div class="flex items-center justify-between gap-2 mb-6">
+      <!-- Auth / Right Form Panel -->
+      <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+        <div class="flex items-start justify-between gap-3 mb-5">
           <div>
-            <h2 class="text-xl font-bold" id="loginFormTitle">অ্যাডমিন সাইন-ইন</h2>
-            <p class="text-xs text-inkMuted dark:text-[#9DB1AA] mt-0.5" id="loginFormSub">আপনার দায়িত্ব (Role) নির্বাচন করে পিন প্রদান করুন</p>
+            <h2 id="loginFormTitle" class="font-display text-2xl font-bold">অ্যাডমিন সাইন-ইন</h2>
+            <p id="loginFormSub" class="text-xs text-inkMuted dark:text-[#9DB1AA] mt-1">আপনার দায়িত্ব (Role) নির্বাচন করে সেট করা পিন দিন</p>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="setLang(state.lang==='bn'?'en':'bn')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-sand dark:bg-[#152B27] border border-black/10 dark:border-white/10 hover:bg-sandDeep dark:hover:bg-[#1D3732] transition">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="setLang(state.lang==='bn'?'en':'bn')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-sand dark:bg-[#152B27] border border-black/10 dark:border-white/10 hover:bg-sandDeep dark:hover:bg-[#1D3732] transition">
               <span id="loginLangBtn">EN</span>
             </button>
-            <button onclick="toggleTheme()" class="p-2 rounded-full bg-sand dark:bg-[#152B27] border border-black/10 dark:border-white/10 hover:bg-sandDeep dark:hover:bg-[#1D3732] transition" aria-label="Toggle Theme">
+            <button type="button" onclick="toggleTheme()" class="p-2 rounded-full bg-sand dark:bg-[#152B27] border border-black/10 dark:border-white/10 hover:bg-sandDeep dark:hover:bg-[#1D3732] transition" aria-label="Toggle Theme">
               <span id="loginThemeIcon"></span>
             </button>
           </div>
         </div>
 
-        <form onsubmit="handleLogin(event)" class="space-y-4">
+        <form id="setupForm" onsubmit="handleSetupPins(event)" class="hidden space-y-3.5">
+          <div class="p-3 rounded-xl bg-emeraldBrand/10 border border-emeraldBrand/25 text-xs text-ink dark:text-[#F0ECE3]" id="setupIntroNote">
+            কোনো ডেমো পিন রাখা হয়নি। শুরু করতে প্রথমে আপনার নিজের <strong>Super Admin</strong> পিন সেট করুন (কমপক্ষে ৪ অক্ষর/সংখ্যা)।
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="setupSuperPin" class="block text-xs font-semibold text-inkMuted dark:text-[#9DB1AA] mb-1" id="lblSetupSuper">Super Admin পিন *</label>
+              <div class="relative">
+                <input id="setupSuperPin" name="superPin" type="password" inputmode="numeric" minlength="4" maxlength="16" required placeholder="নতুন পিন (৪+)"
+                       class="w-full rounded-xl px-3.5 py-2.5 pr-12 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-goldBrand" />
+                <button type="button" onclick="togglePinVisibility('setupSuperPin', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-goldBrand hover:text-copper px-1.5 py-1">দেখুন</button>
+              </div>
+            </div>
+            <div>
+              <label for="setupSuperConfirm" class="block text-xs font-semibold text-inkMuted dark:text-[#9DB1AA] mb-1" id="lblSetupConfirm">পিন নিশ্চিত করুন *</label>
+              <input id="setupSuperConfirm" name="superConfirm" type="password" inputmode="numeric" minlength="4" maxlength="16" required placeholder="আবার লিখুন"
+                     class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-goldBrand" />
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-black/10 dark:border-white/10">
+            <div class="text-[11px] font-semibold text-inkMuted dark:text-[#9DB1AA] mb-2" id="lblSetupOptional">ঐচ্ছিক: অন্যান্য রোলের পিন (খালি রাখলে পরে Settings থেকে সেট করতে পারবেন)</div>
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              <input name="adminPin" type="password" inputmode="numeric" minlength="4" maxlength="16" placeholder="Admin পিন"
+                     class="w-full rounded-xl px-3 py-2 text-xs bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-goldBrand" />
+              <input name="editorPin" type="password" inputmode="numeric" minlength="4" maxlength="16" placeholder="Editor পিন"
+                     class="w-full rounded-xl px-3 py-2 text-xs bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-goldBrand" />
+              <input name="moderatorPin" type="password" inputmode="numeric" minlength="4" maxlength="16" placeholder="Moderator পিন"
+                     class="w-full rounded-xl px-3 py-2 text-xs bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-goldBrand" />
+            </div>
+          </div>
+
+          <div id="setupError" class="hidden text-xs font-semibold text-crimsonBrand bg-crimsonBrand/10 border border-crimsonBrand/25 rounded-xl px-3.5 py-2.5"></div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-tealBrand hover:bg-tealSoft dark:bg-goldBrand dark:text-tealDark dark:hover:bg-goldLight text-parchment font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+            <span id="setupSubmitLbl">পিন সংরক্ষণ ও প্রবেশ করুন</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
           <div>
             <label for="loginRole" class="block text-xs font-semibold text-inkMuted dark:text-[#9DB1AA] mb-1.5" id="lblLoginRole">ব্যবহারকারীর ভূমিকা (Role)</label>
             <select id="loginRole" name="role" class="w-full rounded-xl px-4 py-3 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-goldBrand">
@@ -125,9 +165,9 @@
           <div>
             <label for="loginPin" class="block text-xs font-semibold text-inkMuted dark:text-[#9DB1AA] mb-1.5" id="lblLoginPin">অ্যাক্সেস পিন (PIN)</label>
             <div class="relative">
-              <input id="loginPin" name="pin" type="password" inputmode="numeric" required placeholder="••••"
+              <input id="loginPin" name="pin" type="password" inputmode="numeric" required placeholder="আপনার সেট করা পিন"
                      class="w-full rounded-xl px-4 py-3 pr-16 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-goldBrand" />
-              <button type="button" onclick="togglePinVisibility()" id="pinToggleBtn"
+              <button type="button" onclick="togglePinVisibility('loginPin', this)" id="pinToggleBtn"
                       class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-goldBrand hover:text-copper px-2 py-1">
                 দেখুন
               </button>
@@ -140,29 +180,23 @@
             <span id="loginSubmitLbl">কমান্ড সেন্টারে প্রবেশ করুন</span>
             <span>→</span>
           </button>
+
+          <div id="resetPinWrap" class="text-right">
+            <button type="button" onclick="resetLocalPins(this)" class="text-[11px] font-semibold text-inkMuted hover:text-crimsonBrand transition">
+              পিন ভুলে গেছেন? লোকাল পিন রিসেট করুন
+            </button>
+          </div>
         </form>
 
-        <!-- Demo Credentials Notice -->
-        <div class="mt-5 p-3.5 rounded-2xl bg-sand/70 dark:bg-[#152B27] border border-black/10 dark:border-white/10 text-xs space-y-1.5">
-          <div class="font-bold flex items-center gap-1.5 text-copper dark:text-goldLight">
-            <span>Demo PIN (index.html এর সাথে সামঞ্জস্যপূর্ণ):</span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="fillDemoLogin('Super Admin','2027')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#0B1C19] border border-black/10 dark:border-white/10 hover:border-goldBrand transition">
-              Super Admin / Admin: <strong class="tabular-nums">2027</strong>
-            </button>
-            <button type="button" onclick="fillDemoLogin('Editor','1234')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#0B1C19] border border-black/10 dark:border-white/10 hover:border-goldBrand transition">
-              Editor / Moderator: <strong class="tabular-nums">1234</strong>
-            </button>
-          </div>
-          <p class="text-[11px] text-inkMuted dark:text-[#9DB1AA] pt-1">
-            প্রোডাকশন নিরাপত্তা টিপস: লাইভ সাইটে <code>/admin.html</code> নিরাপদ রাখতে Cloudflare Dashboard → <strong>Zero Trust → Access</strong> যুক্ত করুন অথবা D1 ব্যাকএন্ড অথেনটিকেশন ব্যবহার করুন।
-          </p>
+        <!-- Security Notice (No Hardcoded Demo PINs) -->
+        <div class="mt-5 p-3.5 rounded-2xl bg-sand/70 dark:bg-[#152B27] border border-black/10 dark:border-white/10 text-[11px] text-inkMuted dark:text-[#9DB1AA] space-y-1">
+          <div class="font-bold text-copper dark:text-goldLight" id="pinSecHead">পিন নিরাপত্তা তথ্য</div>
+          <p id="pinSecBody">আপনার পিনটি সরাসরি কোডে লেখা নেই—এটি salted SHA-256 হ্যাশ হিসেবে শুধুমাত্র এই ব্রাউজারের <code>localStorage</code>-এ সংরক্ষিত থাকে। অন্য ডিভাইস থেকে সুরক্ষিত প্রবেশের জন্য Cloudflare Dashboard → <strong>Zero Trust → Access</strong> চালু করুন।</p>
         </div>
 
         <div class="mt-4 flex items-center justify-between text-xs text-inkMuted dark:text-[#9DB1AA]">
-          <a href="index.html" class="hover:text-goldBrand font-semibold flex items-center gap-1">
-            ← মূল সাইটে ফিরুন (index.html)
+          <a href="https://connectnarail.github.io/" target="_blank" rel="noopener" class="hover:text-goldBrand font-semibold flex items-center gap-1">
+            ← মূল সাইট খুলুন (connectnarail.github.io) ↗
           </a>
           <span id="loginDataBadge" class="tabular-nums">Checking storage...</span>
         </div>
@@ -204,9 +238,9 @@
         <div class="flex items-center justify-between gap-2 mb-2.5">
           <div class="min-w-0">
             <div id="sideUserRole" class="font-bold text-xs text-goldLight truncate">Super Admin</div>
-            <div class="text-[10px] text-parchment/60 truncate">connect.narail.workers.dev</div>
+            <div class="text-[10px] text-parchment/60 truncate">connect.narail.workers.dev/admin.html</div>
           </div>
-          <a href="index.html" target="_blank" rel="noopener" title="Open Public Site"
+          <a href="https://connectnarail.github.io/" target="_blank" rel="noopener" title="Open Live Main Site"
              class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white/10 hover:bg-white/20 transition shrink-0">
             সাইট ↗
           </a>
@@ -261,8 +295,8 @@
       <!-- Production Security Reminder Bar (Dismissible) -->
       <div id="secNotice" class="mx-4 sm:mx-6 mt-4 p-3 rounded-2xl bg-goldBrand/10 border border-goldBrand/30 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2">
-          <span class="font-bold text-copper dark:text-goldLight">নিরাপত্তা ও সিঙ্ক নোট:</span>
-          <span class="text-ink dark:text-[#F0ECE3]">বর্তমানে সব পরিবর্তন ব্রাউজারের <code>localStorage</code>-এ সেভ হচ্ছে (একই ডোমেইনের <code>index.html</code> এর সাথে সাথে সিঙ্ক হবে)। সবার জন্য লাইভ ডেটাবেস চাইলে Backup ট্যাব থেকে D1 API গাইড দেখুন।</span>
+          <span class="font-bold text-copper dark:text-goldLight">ক্রস-ডোমেইন সিঙ্ক সতর্কতা:</span>
+          <span class="text-ink dark:text-[#F0ECE3]">মূল সাইট (<code>connectnarail.github.io</code>) ও অ্যাডমিন সাইট (<code>connect.narail.workers.dev</code>) আলাদা ডোমেইন হওয়ায় ব্রাউজারের <code>localStorage</code> স্বয়ংক্রিয়ভাবে সিঙ্ক হবে না। লাইভ সিঙ্কের জন্য <strong>Cloudflare D1 API</strong> যুক্ত করুন অথবা দুটি ফাইলই একই ডোমেইনে রাখুন।</span>
         </div>
         <button onclick="document.getElementById('secNotice').classList.add('hidden')" class="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-black/20 hover:bg-white font-semibold shrink-0">বুঝেছি</button>
       </div>
@@ -286,14 +320,10 @@
 
     const STORE_KEY = 'narail_connect_platform_v3';
     const ADMIN_SETTINGS_KEY = 'narail_connect_admin_settings_v1';
-
-    // Default inline role PINs (matches index.html demo credentials; customizable in Settings)
-    const DEFAULT_PINS = {
-      'Super Admin': '2027',
-      'Admin': '2027',
-      'Editor': '1234',
-      'Moderator': '1234'
-    };
+    const MAIN_SITE_URL = 'https://connectnarail.github.io/';
+    const ADMIN_SITE_URL = 'https://connect.narail.workers.dev/admin.html';
+    const isMainSiteOrigin = () => window.location.origin === 'https://connectnarail.github.io';
+    const ADMIN_ROLES = ['Super Admin', 'Admin', 'Editor', 'Moderator'];
 
     // Role permission helper map
     const ROLE_PERMS = {
@@ -427,22 +457,29 @@
       session: null,
       rootStore: null,
       data: null,
-      settings: { apiEndpoint: '', customPins: { ...DEFAULT_PINS } }
+      settings: { apiEndpoint: '', salt: '', pinHashes: {} }
     };
 
-    // Safe escaping & helper utilities
+    // Core helper utilities
     const esc = v => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     const safeUrl = u => {
       try {
         const s = String(u || '').trim();
         return (s.startsWith('https://') || s.startsWith('http://') || s.startsWith('data:image/')) ? s : '';
-      } catch { return ''; }
+      } catch {
+        return '';
+      }
     };
     const t = (bn, en) => state.lang === 'bn' ? bn : en;
-    const upName = u => ({ all: t('সকল নড়াইল','All Narail'), sadar: t('নড়াইল সদর','Narail Sadar'), lohagara: t('লোহাগড়া','Lohagara'), kalia: t('কালিয়া ও নড়াগাতি','Kalia & Naragati') }[u] || u || '—');
-    const can = perm => !!(state.session && ROLE_PERMS[state.session.role]?.[perm]);
+    const upName = u => ({
+      all: t('সকল নড়াইল', 'All Narail'),
+      sadar: t('নড়াইল সদর', 'Narail Sadar'),
+      lohagara: t('লোহাগড়া', 'Lohagara'),
+      kalia: t('কালিয়া ও নড়াগাতি', 'Kalia & Naragati')
+    }[u] || u);
+    const can = perm => !!(ROLE_PERMS[state.session?.role]?.[perm]);
 
-    // Load settings safely
+    // Load settings safely (stores salted PIN hashes, never plaintext demo PINs)
     function loadSettings() {
       try {
         const raw = localStorage.getItem(ADMIN_SETTINGS_KEY);
@@ -450,7 +487,8 @@
           const parsed = JSON.parse(raw);
           state.settings = {
             apiEndpoint: parsed.apiEndpoint || '',
-            customPins: { ...DEFAULT_PINS, ...(parsed.customPins || {}) }
+            salt: typeof parsed.salt === 'string' ? parsed.salt : '',
+            pinHashes: (parsed.pinHashes && typeof parsed.pinHashes === 'object') ? parsed.pinHashes : {}
           };
         }
       } catch (err) {
@@ -460,6 +498,77 @@
 
     function saveSettings() {
       try { localStorage.setItem(ADMIN_SETTINGS_KEY, JSON.stringify(state.settings)); } catch (err) {}
+    }
+
+    // Generate random hex salt for hashing user-defined PINs
+    function generateSalt() {
+      const bytes = new Uint8Array(16);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Hash PIN with SHA-256 via Web Crypto API (with safe fallback for non-secure contexts)
+    async function hashPin(pin, salt) {
+      const input = `${salt}::narail-connect::${String(pin)}`;
+      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+        const data = new TextEncoder().encode(input);
+        const buf = await window.crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Deterministic multi-round fallback if Web Crypto is unavailable
+      let h1 = 0xdeadbeef ^ input.length;
+      let h2 = 0x41c6ce57 ^ input.length;
+      for (let i = 0; i < input.length; i++) {
+        const ch = input.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function hasConfiguredPin() {
+      return !!(state.settings.salt && state.settings.pinHashes && state.settings.pinHashes['Super Admin']);
+    }
+
+    // Switch between First-Time Setup view and Normal Sign-In view
+    function updateLoginViewMode() {
+      const configured = hasConfiguredPin();
+      const setupForm = document.getElementById('setupForm');
+      const loginForm = document.getElementById('loginForm');
+      if (!setupForm || !loginForm) return;
+
+      setupForm.classList.toggle('hidden', configured);
+      loginForm.classList.toggle('hidden', !configured);
+
+      document.getElementById('loginFormTitle').textContent = configured
+        ? t('অ্যাডমিন সাইন-ইন', 'Admin Sign-In')
+        : t('প্রথমবার অ্যাডমিন পিন সেট করুন', 'Set Up Your Admin PIN');
+      document.getElementById('loginFormSub').textContent = configured
+        ? t('আপনার দায়িত্ব (Role) নির্বাচন করে সেট করা পিন দিন', 'Select your role and enter your configured PIN')
+        : t('কোনো ডেমো পিন নেই — নিজের নিরাপদ পিন তৈরি করুন', 'No demo PINs — create your own custom PIN');
+
+      if (configured) {
+        const sel = document.getElementById('loginRole');
+        const roleLabels = {
+          'Super Admin': t('Super Admin (সম্পূর্ণ নিয়ন্ত্রণ)', 'Super Admin (Full Control)'),
+          'Admin': t('Admin (অনুমোদন ও ডিরেক্টরি)', 'Admin (Approve & Directories)'),
+          'Editor': t('Editor (সংবাদ, উন্নয়ন ও ইভেন্ট)', 'Editor (News, Dev & Events)'),
+          'Moderator': t('Moderator (মডারেশন ও নাগরিক সেবা)', 'Moderator (Moderation & Civic)')
+        };
+        sel.innerHTML = ADMIN_ROLES.map(r => {
+          const active = !!state.settings.pinHashes[r];
+          const note = active ? '' : ` — ${t('পিন সেট করা হয়নি', 'Not configured')}`;
+          return `<option value="${r}" ${active ? '' : 'disabled'}>${roleLabels[r]}${note}</option>`;
+        }).join('');
+        const firstActive = ADMIN_ROLES.find(r => !!state.settings.pinHashes[r]);
+        if (firstActive) sel.value = firstActive;
+      }
     }
 
     // Load shared NARAIL CONNECT data from localStorage
@@ -603,30 +712,48 @@
     function applyThemeAndLang() {
       document.documentElement.classList.toggle('dark', state.theme === 'dark');
       document.documentElement.lang = state.lang;
-      const icon = state.theme === 'dark' ? IC.sun : IC.moon;
-      const loginIcon = document.getElementById('loginThemeIcon');
-      const topIcon = document.getElementById('topThemeIcon');
-      if (loginIcon) loginIcon.innerHTML = icon;
-      if (topIcon) topIcon.innerHTML = icon;
 
-      document.getElementById('loginLangBtn').textContent = state.lang === 'bn' ? 'EN' : 'বাং';
-      document.getElementById('topLangBtn').textContent = state.lang === 'bn' ? 'EN' : 'বাং';
-      document.getElementById('loginSubBrand').textContent = t('অ্যাডমিন কমান্ড সেন্টার', 'Admin Command Center');
-      document.getElementById('loginHeroTitle').textContent = t('নড়াইল জেলা পোর্টালের পূর্ণ নিয়ন্ত্রণ ও মডারেশন', 'Complete Control & Moderation for Narail District');
-      document.getElementById('loginHeroDesc').textContent = t('সংবাদ অনুমোদন, উন্নয়ন প্রকল্পের অগ্রগতি, দুর্নীতি প্রতিরোধ রিপোর্ট, ২৩টি কলেজ ও সরকারি ডিরেক্টরি, রক্তদাতা এবং JSON ব্যাকআপ — সবকিছু এক জায়গায়।', 'Approve news, update development progress, moderate anti-corruption reports, manage directories, and export backups from one unified dashboard.');
-      document.getElementById('loginFormTitle').textContent = t('অ্যাডমিন সাইন-ইন', 'Admin Sign-In');
-      document.getElementById('loginFormSub').textContent = t('আপনার দায়িত্ব (Role) নির্বাচন করে পিন প্রদান করুন', 'Select your role and enter your access PIN');
-      document.getElementById('lblLoginRole').textContent = t('ব্যবহারকারীর ভূমিকা (Role)', 'Role');
-      document.getElementById('lblLoginPin').textContent = t('অ্যাক্সেস পিন (PIN)', 'Access PIN');
-      document.getElementById('loginSubmitLbl').textContent = t('কমান্ড সেন্টারে প্রবেশ করুন', 'Enter Command Center');
-      document.getElementById('sideLogoutLbl').textContent = t('লগআউট করুন', 'Sign Out');
-      document.getElementById('topBackupLbl').textContent = t('ব্যাকআপ', 'Backup');
-      document.getElementById('syncStatusTxt').textContent = t('লোকাল সিঙ্ক সক্রিয়', 'Local Sync Active');
-      document.getElementById('globalSearch').placeholder = t('যেকোনো রেকর্ড খুঁজুন...', 'Search any record...');
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+
+      const icon = state.theme === 'dark' ? IC.sun : IC.moon;
+      setHtml('loginThemeIcon', icon);
+      setHtml('topThemeIcon', icon);
+
+      setTxt('loginLangBtn', state.lang === 'bn' ? 'EN' : 'বাং');
+      setTxt('topLangBtn', state.lang === 'bn' ? 'EN' : 'বাং');
+      setTxt('loginSubBrand', t('অ্যাডমিন কমান্ড সেন্টার', 'Admin Command Center'));
+      setTxt('loginHeroTitle', t('নড়াইল জেলা পোর্টালের পূর্ণ নিয়ন্ত্রণ ও মডারেশন', 'Complete Control & Moderation for Narail District'));
+      setTxt('loginHeroDesc', t('সংবাদ অনুমোদন, উন্নয়ন প্রকল্পের অগ্রগতি, দুর্নীতি প্রতিরোধ রিপোর্ট, ২৩টি কলেজ ও সরকারি ডিরেক্টরি, রক্তদাতা এবং JSON ব্যাকআপ — সবকিছু এক জায়গায়।', 'Approve news, update development progress, moderate anti-corruption reports, manage directories, and export backups from one unified dashboard.'));
+      setTxt('lblLoginRole', t('ব্যবহারকারীর ভূমিকা (Role)', 'Role'));
+      setTxt('lblLoginPin', t('অ্যাক্সেস পিন (PIN)', 'Access PIN'));
+      setTxt('loginSubmitLbl', t('কমান্ড সেন্টারে প্রবেশ করুন', 'Enter Command Center'));
+      setTxt('setupSubmitLbl', t('পিন সংরক্ষণ ও প্রবেশ করুন', 'Save PIN & Enter Console'));
+      setTxt('lblSetupSuper', t('Super Admin পিন *', 'Super Admin PIN *'));
+      setTxt('lblSetupConfirm', t('পিন নিশ্চিত করুন *', 'Confirm PIN *'));
+      setTxt('lblSetupOptional', t('ঐচ্ছিক: অন্যান্য রোলের পিন (খালি রাখলে পরে Settings থেকে সেট করতে পারবেন)', 'Optional: other role PINs (leave blank to configure later in Settings)'));
+      setTxt('pinSecHead', t('পিন নিরাপত্তা তথ্য', 'PIN Security Note'));
+      setHtml('pinSecBody', t(
+        'আপনার পিনটি সরাসরি কোডে লেখা নেই—এটি salted SHA-256 হ্যাশ হিসেবে শুধুমাত্র এই ব্রাউজারের <code>localStorage</code>-এ সংরক্ষিত থাকে। অন্য ডিভাইস থেকে সুরক্ষিত প্রবেশের জন্য Cloudflare Dashboard → <strong>Zero Trust → Access</strong> চালু করুন।',
+        'Your PIN is never hardcoded—it is stored as a salted SHA-256 hash inside this browser’s <code>localStorage</code>. For real multi-device security, protect this URL with Cloudflare <strong>Zero Trust → Access</strong>.'
+      ));
+      setTxt('sideLogoutLbl', t('লগআউট করুন', 'Sign Out'));
+      setTxt('topBackupLbl', t('ব্যাকআপ', 'Backup'));
+      setTxt('syncStatusTxt', isMainSiteOrigin()
+        ? t('লোকাল সিঙ্ক সক্রিয় (একই ডোমেইন)', 'Local Sync Active (Same Origin)')
+        : t('আলাদা ডোমেইন · API বা JSON সিঙ্ক প্রয়োজন', 'Cross-Origin · Needs D1 API or JSON'));
+
+      const searchEl = document.getElementById('globalSearch');
+      if (searchEl) searchEl.placeholder = t('যেকোনো রেকর্ড খুঁজুন...', 'Search any record...');
+
+      const pinInp = document.getElementById('loginPin');
+      if (pinInp) setTxt('pinToggleBtn', pinInp.type === 'password' ? t('দেখুন', 'Show') : t('লুকান', 'Hide'));
+
+      updateLoginViewMode();
     }
 
     function setLang(l) {
-      state.lang = l;
+      state.lang = l === 'en' ? 'en' : 'bn';
       persistStore();
       applyThemeAndLang();
       if (state.session) {
@@ -639,12 +766,14 @@
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       persistStore();
       applyThemeAndLang();
-      if (state.session && state.tab === 'overview') renderOverviewCharts();
+      if (state.session && state.tab === 'overview') {
+        renderOverviewCharts();
+      }
     }
 
-    function togglePinVisibility() {
-      const inp = document.getElementById('loginPin');
-      const btn = document.getElementById('pinToggleBtn');
+    function togglePinVisibility(inputId = 'loginPin', btn = document.getElementById('pinToggleBtn')) {
+      const inp = document.getElementById(inputId);
+      if (!inp || !btn) return;
       if (inp.type === 'password') {
         inp.type = 'text';
         btn.textContent = t('লুকান', 'Hide');
@@ -654,20 +783,73 @@
       }
     }
 
-    function fillDemoLogin(role, pin) {
-      document.getElementById('loginRole').value = role;
-      document.getElementById('loginPin').value = pin;
-      document.getElementById('loginError').classList.add('hidden');
+    // First-time setup: hash and save user's custom PINs (zero demo PINs)
+    async function handleSetupPins(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const errBox = document.getElementById('setupError');
+      const superPin = String(fd.get('superPin') || '').trim();
+      const superConfirm = String(fd.get('superConfirm') || '').trim();
+
+      if (superPin.length < 4) {
+        errBox.textContent = t('Super Admin পিন কমপক্ষে ৪ অক্ষরের হতে হবে।', 'Super Admin PIN must be at least 4 characters.');
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (superPin !== superConfirm) {
+        errBox.textContent = t('দুটি পিন মিলেনি! অনুগ্রহ করে একই পিন লিখুন।', 'PINs do not match! Please re-enter.');
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const salt = generateSalt();
+      const hashes = { 'Super Admin': await hashPin(superPin, salt) };
+      const optionalFields = [
+        ['Admin', fd.get('adminPin')],
+        ['Editor', fd.get('editorPin')],
+        ['Moderator', fd.get('moderatorPin')]
+      ];
+
+      for (const [role, rawVal] of optionalFields) {
+        const val = String(rawVal || '').trim();
+        if (val) {
+          if (val.length < 4) {
+            errBox.textContent = t(`${role} পিন কমপক্ষে ৪ অক্ষরের হতে হবে।`, `${role} PIN must be at least 4 characters.`);
+            errBox.classList.remove('hidden');
+            return;
+          }
+          hashes[role] = await hashPin(val, salt);
+        }
+      }
+
+      errBox.classList.add('hidden');
+      state.settings.salt = salt;
+      state.settings.pinHashes = hashes;
+      saveSettings();
+
+      state.session = { role: 'Super Admin', loginAt: new Date().toISOString() };
+      sessionStorage.setItem('nc_admin_session', JSON.stringify(state.session));
+      audit('Initial custom PINs configured by Super Admin');
+      e.target.reset();
+      showToast(t('আপনার নতুন পিন সফলভাবে সেট হয়েছে!', 'Your custom PIN has been set!'));
+      enterApp();
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const role = document.getElementById('loginRole').value;
       const pin = document.getElementById('loginPin').value.trim();
-      const expected = state.settings.customPins[role] || DEFAULT_PINS[role];
+      const expectedHash = state.settings.pinHashes[role];
       const errBox = document.getElementById('loginError');
 
-      if (pin !== expected) {
+      if (!expectedHash || !state.settings.salt) {
+        errBox.textContent = t('এই রোলের জন্য কোনো পিন সেট করা নেই।', 'No PIN is configured for this role.');
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const enteredHash = await hashPin(pin, state.settings.salt);
+      if (enteredHash !== expectedHash) {
         errBox.textContent = t('ভুল পিন! অনুগ্রহ করে সঠিক পিন দিন।', 'Invalid PIN! Please try again.');
         errBox.classList.remove('hidden');
         return;
@@ -678,6 +860,32 @@
       sessionStorage.setItem('nc_admin_session', JSON.stringify(state.session));
       audit(`Signed into Admin Console as ${role}`);
       enterApp();
+    }
+
+    // Two-step inline reset for forgotten local PIN (keeps all site data safe)
+    function resetLocalPins(btn) {
+      if (btn.dataset.armed !== '1') {
+        const orig = btn.textContent;
+        btn.dataset.armed = '1';
+        btn.textContent = t('নিশ্চিত? আবার ক্লিক করলে নতুন পিন সেট করতে পারবেন', 'Confirm? Click again to set a new PIN');
+        btn.classList.add('text-crimsonBrand');
+        setTimeout(() => {
+          if (btn && btn.isConnected) {
+            btn.dataset.armed = '0';
+            btn.textContent = orig;
+            btn.classList.remove('text-crimsonBrand');
+          }
+        }, 4000);
+        return;
+      }
+      state.settings.salt = '';
+      state.settings.pinHashes = {};
+      saveSettings();
+      sessionStorage.removeItem('nc_admin_session');
+      document.getElementById('loginPin').value = '';
+      document.getElementById('loginError').classList.add('hidden');
+      updateLoginViewMode();
+      showToast(t('লোকাল পিন রিসেট হয়েছে — এখন নতুন পিন সেট করুন', 'Local PIN reset — set your new PIN now'));
     }
 
     function enterApp() {
@@ -695,6 +903,7 @@
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
       document.getElementById('loginPin').value = '';
+      updateLoginViewMode();
       showToast(t('সফলভাবে লগআউট হয়েছে', 'Signed out successfully'));
     }
 
@@ -1917,12 +2126,13 @@
 
           <!-- Cloudflare Worker Deployment Card -->
           <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm space-y-3">
-            <h2 class="font-bold text-base">${t('Cloudflare Workers ডিপ্লয়মেন্ট নোট', 'Cloudflare Workers Deploy')}</h2>
-            <p class="text-xs text-inkMuted">${t('এই ফাইলটি public/admin.html হিসেবে রেখে index.html এর সাথে একই connect প্রোজেক্টে ডিপ্লয় করুন।', 'Place this file at public/admin.html alongside public/index.html.')}</p>
+            <h2 class="font-bold text-base">${t('লাইভ লিংক ও ডিপ্লয়মেন্ট নোট', 'Live Links & Deploy')}</h2>
+            <p class="text-xs text-inkMuted">${t('বর্তমান মূল সাইট GitHub Pages-এ এবং অ্যাডমিন Cloudflare Workers-এ আলাদা ডোমেইনে আছে। রিয়েল-টাইম ডেটা সিঙ্কের জন্য Worker API-তে CORS হিসেবে https://connectnarail.github.io অনুমোদন দিন অথবা admin.html ফাইলটিও GitHub Pages-এ রাখুন।', 'Your main site (GitHub Pages) and admin (Cloudflare Workers) are on separate origins. Enable CORS for https://connectnarail.github.io on your future Worker D1 API, or host both on the same domain.')}</p>
             <div class="p-3 rounded-xl bg-tealBrand text-parchment text-[11px] font-mono overflow-x-auto"><pre>${esc(wranglerSnippet)}</pre></div>
             <div class="flex flex-wrap gap-2">
               <button onclick="copyText(${JSON.stringify(wranglerSnippet)}, 'wrangler.jsonc কপি হয়েছে')" class="px-3.5 py-2 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold">Copy wrangler.jsonc</button>
-              <button onclick="copyText('https://connect.narail.workers.dev/admin.html', 'Admin URL কপি হয়েছে')" class="px-3.5 py-2 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold">Copy Admin URL</button>
+              <button onclick="copyText('${MAIN_SITE_URL}', 'Main Site URL কপি হয়েছে')" class="px-3.5 py-2 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold">Copy Main URL</button>
+              <button onclick="copyText('${ADMIN_SITE_URL}', 'Admin URL কপি হয়েছে')" class="px-3.5 py-2 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold">Copy Admin URL</button>
             </div>
           </div>
 
@@ -1985,9 +2195,9 @@
     }
 
     function downloadSitemapXml() {
-      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://connect.narail.workers.dev/</loc></url>\n</urlset>`;
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${MAIN_SITE_URL}</loc></url>\n</urlset>`;
       downloadBlob(xml, 'application/xml', 'sitemap.xml');
-      showToast('sitemap.xml ready for public/');
+      showToast('sitemap.xml ready for connectnarail.github.io');
     }
 
     function importJsonBackup(e) {
@@ -2060,15 +2270,24 @@
 
             ${can('manageAdmins') ? `
               <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm">
-                <h2 class="font-bold text-sm mb-2">${t('লোকাল ডেমো পিন পরিবর্তন', 'Update Local Demo PINs')}</h2>
+                <h2 class="font-bold text-sm mb-1">${t('রোলভিত্তিক পিন সেট বা পরিবর্তন', 'Set or Update Role PINs')}</h2>
+                <p class="text-[11px] text-inkMuted mb-3">${t('পিনগুলো salted SHA-256 হ্যাশ হিসেবে সংরক্ষিত থাকে। যেই রোল পরিবর্তন করতে চান না, সেটি খালি রাখুন।', 'PINs are stored as salted SHA-256 hashes. Leave blank to keep existing PIN unchanged.')}</p>
                 <form onsubmit="saveCustomPins(event)" class="space-y-2.5 text-xs">
-                  ${Object.keys(DEFAULT_PINS).map(role => `
+                  ${ADMIN_ROLES.map(role => {
+                    const isSet = !!state.settings.pinHashes[role];
+                    return `
                     <div class="flex items-center justify-between gap-2">
-                      <label class="font-semibold">${role}</label>
-                      <input name="pin-${esc(role)}" value="${esc(state.settings.customPins[role]||DEFAULT_PINS[role])}" minlength="4" maxlength="12" class="w-28 rounded-lg px-2.5 py-1.5 tabular-nums bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" />
+                      <div class="min-w-0">
+                        <div class="font-semibold">${role}</div>
+                        <div class="text-[10px] font-bold ${isSet ? 'text-emeraldBrand' : 'text-inkMuted'}">${isSet ? t('সেট করা আছে ✓', 'Configured ✓') : t('নিষ্ক্রিয় (সেট নেই)', 'Disabled (Not set)')}</div>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <input name="pin-${esc(role)}" type="password" inputmode="numeric" minlength="4" maxlength="16" placeholder="${isSet ? t('নতুন পিন','New PIN') : t('পিন সেট করুন','Set PIN')}" class="w-28 rounded-lg px-2.5 py-1.5 tabular-nums bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" />
+                        ${isSet && role !== 'Super Admin' ? `<button type="button" onclick="confirmDelete(this, ()=>clearRolePin('${esc(role)}'), '${t('নিশ্চিত?','Sure?')}')" class="px-2 py-1.5 rounded-lg bg-crimsonBrand/10 text-crimsonBrand font-bold text-[10px]">${t('বন্ধ','Off')}</button>` : ''}
+                      </div>
                     </div>
-                  `).join('')}
-                  <button type="submit" class="w-full mt-2 py-2 rounded-xl bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark font-bold">Save PINs</button>
+                  `; }).join('')}
+                  <button type="submit" class="w-full mt-2 py-2 rounded-xl bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark font-bold">${t('পিন সংরক্ষণ করুন', 'Save PINs')}</button>
                 </form>
               </div>
             ` : ''}
@@ -2086,16 +2305,41 @@
       `;
     }
 
-    function saveCustomPins(e) {
+    async function saveCustomPins(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
-      Object.keys(DEFAULT_PINS).forEach(r => {
-        const v = String(fd.get('pin-' + r) || '').trim();
-        if (v.length >= 4) state.settings.customPins[r] = v;
-      });
+      if (!state.settings.salt) state.settings.salt = generateSalt();
+      let updated = 0;
+
+      for (const role of ADMIN_ROLES) {
+        const val = String(fd.get('pin-' + role) || '').trim();
+        if (!val) continue;
+        if (val.length < 4) {
+          showToast(t(`${role} পিন কমপক্ষে ৪ অক্ষরের হতে হবে`, `${role} PIN must be at least 4 characters`));
+          return;
+        }
+        state.settings.pinHashes[role] = await hashPin(val, state.settings.salt);
+        updated++;
+      }
+
+      if (!updated) {
+        showToast(t('পরিবর্তন করতে অন্তত একটি নতুন পিন লিখুন', 'Enter at least one new PIN to update'));
+        return;
+      }
+
       saveSettings();
-      audit('Updated local admin PIN settings');
-      showToast(t('নতুন পিন সংরক্ষিত হয়েছে', 'PINs updated locally'));
+      audit(`Updated hashed PIN settings (${updated} role${updated > 1 ? 's' : ''})`);
+      renderSettings();
+      showToast(t('নতুন পিন নিরাপদভাবে সংরক্ষিত হয়েছে', 'New PINs saved securely'));
+    }
+
+    function clearRolePin(role) {
+      if (role === 'Super Admin') return;
+      delete state.settings.pinHashes[role];
+      saveSettings();
+      audit(`Disabled PIN access for role: ${role}`);
+      renderSettings();
+      showToast(t(`${role} অ্যাক্সেস বন্ধ করা হয়েছে`, `${role} access disabled`));
     }
 
     /* =====================================================================
@@ -2174,19 +2418,23 @@
       loadSettings();
       const foundExisting = loadStore();
       applyThemeAndLang();
-      document.getElementById('loginDataBadge').textContent = foundExisting
-        ? t('মূল সাইটের ডেটা পাওয়া গেছে ✓', 'Linked to main site store ✓')
-        : t('ডেমো সিড ডেটা চালু', 'Loaded demo seed data');
-
       tickClock();
       setInterval(tickClock, 30000);
-
-      // Restore active session in current tab if refreshed
+      document.getElementById('loginDataBadge').textContent = foundExisting
+        ? (isMainSiteOrigin()
+            ? t('মূল সাইটের ডেটা পাওয়া গেছে ✓', 'Linked to main site store ✓')
+            : t('লোকাল অ্যাডমিন ডেটা লোড হয়েছে ✓', 'Local admin store loaded ✓'))
+        : (isMainSiteOrigin()
+            ? t('ডেমো সিড ডেটা চালু', 'Loaded demo seed data')
+            : t('আলাদা ডোমেইন · ডেমো সিড চালু', 'Cross-origin · demo seed loaded'));
+      // Only restore active session if a custom Super Admin PIN has been configured
       try {
         const savedSess = sessionStorage.getItem('nc_admin_session');
-        if (savedSess) {
+        if (savedSess && hasConfiguredPin()) {
           state.session = JSON.parse(savedSess);
           enterApp();
+        } else if (savedSess && !hasConfiguredPin()) {
+          sessionStorage.removeItem('nc_admin_session');
         }
       } catch {}
     });
