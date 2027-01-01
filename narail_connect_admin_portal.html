@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NARAIL CONNECT · অ্যাডমিন কমান্ড সেন্টার | Admin Portal</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Google Fonts: Chitra Heritage Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) with Custom Design Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure Tailwind with the Chitra Heritage Modern palette matching index.html
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F7F5F0',
+            sand: '#EDE9DF',
+            sandDeep: '#DFD8C8',
+            ink: '#142320',
+            inkMuted: '#536560',
+            tealBrand: '#0B2A26',
+            tealSoft: '#123B35',
+            tealDark: '#061412',
+            goldBrand: '#C47D3B',
+            goldLight: '#DA9452',
+            copper: '#A96328',
+            emeraldBrand: '#1D7A56',
+            crimsonBrand: '#B83B32'
+          },
+          fontFamily: {
+            sans: ['Hind Siliguri', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            en: ['Plus Jakarta Sans', 'Hind Siliguri', 'system-ui', 'sans-serif'],
+            display: ['Tiro Bangla', 'Fraunces', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- D3.js for Responsive Dashboard Visualizations -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body class="bg-parchment text-ink dark:bg-[#081412] dark:text-[#F0ECE3] font-sans antialiased min-h-screen overflow-x-hidden">
+
+  <!-- ===================== SIGN-IN GATE SCREEN ===================== -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-tealBrand via-[#0F3530] to-[#061412]">
+    <div class="w-full max-w-4xl grid md:grid-cols-12 rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-white dark:bg-[#10221F]">
+      <!-- Brand / Left Showcase Panel -->
+      <div class="md:col-span-5 bg-tealBrand text-parchment p-8 flex flex-col justify-between relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+              <svg width="26" height="26" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                <path d="M9.5 22.5V11.5L21 22.5V11.5" stroke="#F7F5F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6.5 26C11 23.5 14.8 28 19 25.5C22.5 23.3 25.5 25 28 24" stroke="#C47D3B" stroke-width="2.1" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold tracking-wide text-sm">NARAIL CONNECT</div>
+              <div class="text-[11px] text-parchment/70" id="loginSubBrand">অ্যাডমিন কমান্ড সেন্টার</div>
+            </div>
+          </div>
+
+          <h1 class="font-display text-2xl sm:text-3xl leading-snug mt-8" id="loginHeroTitle">
+            নড়াইল জেলা পোর্টালের পূর্ণ নিয়ন্ত্রণ ও মডারেশন
+          </h1>
+          <p class="text-xs sm:text-sm text-parchment/75 mt-3 leading-relaxed" id="loginHeroDesc">
+            সংবাদ অনুমোদন, উন্নয়ন প্রকল্পের অগ্রগতি, দুর্নীতি প্রতিরোধ রিপোর্ট, ২৩টি কলেজ ও সরকারি ডিরেক্টরি, রক্তদাতা এবং JSON ব্যাকআপ — সবকিছু এক জায়গায়।
+          </p>
+        </div>
+
+        <div class="relative z-10 mt-8 pt-5 border-t border-white/15 space-y-2 text-[11px] text-parchment/75">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Worker Target: <strong class="text-parchment">connect.narail.workers.dev</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-goldLight"></span>
+            <span>Sync Key: <code class="text-goldLight">narail_connect_platform_v3</code></span>
+          </div>
+        </div>
+
+        <!-- Decorative river wave SVG -->
+        <svg class="absolute -bottom-6 -right-10 w-72 opacity-15 pointer-events-none" viewBox="0 0 240 160" fill="none" aria-hidden="true">
+          <path d="M0 100 Q60 60 120 100 T240 100 V160 H0 Z" fill="#C47D3B"/>
+          <path d="M0 120 Q60 85 120 120 T240 120 V160 H0 Z" fill="#F7F5F0"/>
+        </svg>
+      </div>
+
+      <!-- Login Form / Right Panel -->
+      <div class="md:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+        <div class="flex items-center justify-between gap-2 mb-6">
+          <div>
+            <h2 class="text-xl font-bold" id="loginFormTitle">অ্যাডমিন সাইন-ইন</h2>
+            <p class="text-xs text-inkMuted dark:text-[#9DB1AA] mt-0.5" id="loginFormSub">আপনার দায়িত্ব (Role) নির্বাচন করে পিন প্রদান করুন</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="setLang(state.lang==='bn'?'en':'bn')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-sand dark:bg-[#152B27] border border-black/10 dark:border-white/10 hover:bg-sandDeep dark:hover:bg-[#1D3732] transition">
+              <span id="loginLangBtn">EN</span>
+            </button>
+            <button onclick="toggleTheme()" class="p-2 rounded-full bg-sand dark:bg-[#152B27] border border-black/10 dark:border-white/10 hover:bg-sandDeep dark:hover:bg-[#1D3732] transition" aria-label="Toggle Theme">
+              <span id="loginThemeIcon"></span>
+            </button>
+          </div>
+        </div>
+
+        <form onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label for="loginRole" class="block text-xs font-semibold text-inkMuted dark:text-[#9DB1AA] mb-1.5" id="lblLoginRole">ব্যবহারকারীর ভূমিকা (Role)</label>
+            <select id="loginRole" name="role" class="w-full rounded-xl px-4 py-3 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-goldBrand">
+              <option value="Super Admin">Super Admin (সম্পূর্ণ নিয়ন্ত্রণ)</option>
+              <option value="Admin">Admin (অনুমোদন ও ডিরেক্টরি)</option>
+              <option value="Editor">Editor (সংবাদ, উন্নয়ন ও ইভেন্ট)</option>
+              <option value="Moderator">Moderator (মডারেশন ও নাগরিক সেবা)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="loginPin" class="block text-xs font-semibold text-inkMuted dark:text-[#9DB1AA] mb-1.5" id="lblLoginPin">অ্যাক্সেস পিন (PIN)</label>
+            <div class="relative">
+              <input id="loginPin" name="pin" type="password" inputmode="numeric" required placeholder="••••"
+                     class="w-full rounded-xl px-4 py-3 pr-16 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-goldBrand" />
+              <button type="button" onclick="togglePinVisibility()" id="pinToggleBtn"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-goldBrand hover:text-copper px-2 py-1">
+                দেখুন
+              </button>
+            </div>
+          </div>
+
+          <div id="loginError" class="hidden text-xs font-semibold text-crimsonBrand bg-crimsonBrand/10 border border-crimsonBrand/25 rounded-xl px-3.5 py-2.5"></div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-tealBrand hover:bg-tealSoft dark:bg-goldBrand dark:text-tealDark dark:hover:bg-goldLight text-parchment font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+            <span id="loginSubmitLbl">কমান্ড সেন্টারে প্রবেশ করুন</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <!-- Demo Credentials Notice -->
+        <div class="mt-5 p-3.5 rounded-2xl bg-sand/70 dark:bg-[#152B27] border border-black/10 dark:border-white/10 text-xs space-y-1.5">
+          <div class="font-bold flex items-center gap-1.5 text-copper dark:text-goldLight">
+            <span>Demo PIN (index.html এর সাথে সামঞ্জস্যপূর্ণ):</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="fillDemoLogin('Super Admin','2027')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#0B1C19] border border-black/10 dark:border-white/10 hover:border-goldBrand transition">
+              Super Admin / Admin: <strong class="tabular-nums">2027</strong>
+            </button>
+            <button type="button" onclick="fillDemoLogin('Editor','1234')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#0B1C19] border border-black/10 dark:border-white/10 hover:border-goldBrand transition">
+              Editor / Moderator: <strong class="tabular-nums">1234</strong>
+            </button>
+          </div>
+          <p class="text-[11px] text-inkMuted dark:text-[#9DB1AA] pt-1">
+            প্রোডাকশন নিরাপত্তা টিপস: লাইভ সাইটে <code>/admin.html</code> নিরাপদ রাখতে Cloudflare Dashboard → <strong>Zero Trust → Access</strong> যুক্ত করুন অথবা D1 ব্যাকএন্ড অথেনটিকেশন ব্যবহার করুন।
+          </p>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between text-xs text-inkMuted dark:text-[#9DB1AA]">
+          <a href="index.html" class="hover:text-goldBrand font-semibold flex items-center gap-1">
+            ← মূল সাইটে ফিরুন (index.html)
+          </a>
+          <span id="loginDataBadge" class="tabular-nums">Checking storage...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN ADMIN SHELL ===================== -->
+  <div id="appShell" class="hidden min-h-screen flex">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 shrink-0 bg-tealBrand text-parchment flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 border-r border-white/10">
+      <div class="flex flex-col min-h-0 flex-1">
+        <!-- Brand Header -->
+        <div class="h-16 px-5 flex items-center justify-between border-b border-white/10 shrink-0">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                <path d="M9.5 22.5V11.5L21 22.5V11.5" stroke="#F7F5F0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6.5 26C11 23.5 14.8 28 19 25.5C22.5 23.3 25.5 25 28 24" stroke="#C47D3B" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <div class="font-bold text-sm tracking-wide">NARAIL CONNECT</div>
+              <div class="text-[10px] text-goldLight uppercase tracking-wider font-semibold">Admin Console</div>
+            </div>
+          </div>
+          <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg hover:bg-white/10" aria-label="Close Sidebar">✕</button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav id="sidebarNav" class="p-3 space-y-1 overflow-y-auto flex-1 text-sm"></nav>
+      </div>
+
+      <!-- Footer User Profile & Logout -->
+      <div class="p-3.5 border-t border-white/10 bg-tealDark/50 shrink-0">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="min-w-0">
+            <div id="sideUserRole" class="font-bold text-xs text-goldLight truncate">Super Admin</div>
+            <div class="text-[10px] text-parchment/60 truncate">connect.narail.workers.dev</div>
+          </div>
+          <a href="index.html" target="_blank" rel="noopener" title="Open Public Site"
+             class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white/10 hover:bg-white/20 transition shrink-0">
+            সাইট ↗
+          </a>
+        </div>
+        <button onclick="logout()" class="w-full py-2 rounded-xl bg-crimsonBrand/90 hover:bg-crimsonBrand text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+          <span id="sideLogoutLbl">লগআউট করুন</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 h-16 px-4 sm:px-6 bg-white/85 dark:bg-[#10221F]/90 backdrop-blur-md border-b border-black/10 dark:border-white/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-sand dark:bg-[#152B27] border border-black/10 dark:border-white/10 shrink-0" aria-label="Open Menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="font-display text-lg sm:text-xl font-bold truncate">ড্যাশবোর্ড ওভারভিউ</h1>
+            <div class="text-[11px] text-inkMuted dark:text-[#9DB1AA] flex items-center gap-2 truncate">
+              <span class="inline-flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>
+                <span id="syncStatusTxt">লোকাল সিঙ্ক সক্রিয়</span>
+              </span>
+              <span class="hidden sm:inline opacity-40">•</span>
+              <span class="hidden sm:inline tabular-nums" id="headerClock">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Global Search Input -->
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-sand dark:bg-[#152B27] border border-black/10 dark:border-white/10 w-56 lg:w-64">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-inkMuted shrink-0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="globalSearch" type="text" oninput="handleGlobalSearch(this.value)" placeholder="যেকোনো রেকর্ড খুঁজুন..."
+                   class="bg-transparent text-xs w-full focus:outline-none placeholder:text-inkMuted/80" />
+          </div>
+
+          <button onclick="setLang(state.lang==='bn'?'en':'bn')" class="px-3 py-2 rounded-full text-xs font-bold bg-sand dark:bg-[#152B27] border border-black/10 dark:border-white/10 hover:bg-sandDeep dark:hover:bg-[#1D3732] transition">
+            <span id="topLangBtn">EN</span>
+          </button>
+          <button onclick="toggleTheme()" class="p-2 rounded-full bg-sand dark:bg-[#152B27] border border-black/10 dark:border-white/10 hover:bg-sandDeep dark:hover:bg-[#1D3732] transition" aria-label="Toggle Theme">
+            <span id="topThemeIcon"></span>
+          </button>
+          <button onclick="exportJsonBackup()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-tealBrand text-parchment dark:bg-goldBrand dark:text-tealDark hover:opacity-90 transition">
+            <span>↓</span> <span id="topBackupLbl">ব্যাকআপ</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Production Security Reminder Bar (Dismissible) -->
+      <div id="secNotice" class="mx-4 sm:mx-6 mt-4 p-3 rounded-2xl bg-goldBrand/10 border border-goldBrand/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-copper dark:text-goldLight">নিরাপত্তা ও সিঙ্ক নোট:</span>
+          <span class="text-ink dark:text-[#F0ECE3]">বর্তমানে সব পরিবর্তন ব্রাউজারের <code>localStorage</code>-এ সেভ হচ্ছে (একই ডোমেইনের <code>index.html</code> এর সাথে সাথে সিঙ্ক হবে)। সবার জন্য লাইভ ডেটাবেস চাইলে Backup ট্যাব থেকে D1 API গাইড দেখুন।</span>
+        </div>
+        <button onclick="document.getElementById('secNotice').classList.add('hidden')" class="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-black/20 hover:bg-white font-semibold shrink-0">বুঝেছি</button>
+      </div>
+
+      <!-- Dynamic Workspace Container -->
+      <main id="workspace" class="p-4 sm:p-6 pb-16 flex-1 min-w-0 max-w-[1440px] w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL / DRAWER ROOT ===================== -->
+  <div id="modalRoot"></div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] px-5 py-2.5 rounded-full bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark text-xs sm:text-sm font-semibold shadow-2xl border border-white/15 max-w-[92vw] text-center"></div>
+
+  <script>
+    /* =====================================================================
+       NARAIL CONNECT — ADMIN COMMAND CENTER
+       Shares exact storage key (`narail_connect_platform_v3`) with index.html
+       ===================================================================== */
+
+    const STORE_KEY = 'narail_connect_platform_v3';
+    const ADMIN_SETTINGS_KEY = 'narail_connect_admin_settings_v1';
+
+    // Default inline role PINs (matches index.html demo credentials; customizable in Settings)
+    const DEFAULT_PINS = {
+      'Super Admin': '2027',
+      'Admin': '2027',
+      'Editor': '1234',
+      'Moderator': '1234'
+    };
+
+    // Role permission helper map
+    const ROLE_PERMS = {
+      'Super Admin': { manageAdmins: true, resetFactory: true, deleteRecords: true, approveContent: true, editContent: true, moderateCivic: true },
+      'Admin':       { manageAdmins: false, resetFactory: false, deleteRecords: true, approveContent: true, editContent: true, moderateCivic: true },
+      'Editor':      { manageAdmins: false, resetFactory: false, deleteRecords: false, approveContent: false, editContent: true, moderateCivic: true },
+      'Moderator':   { manageAdmins: false, resetFactory: false, deleteRecords: false, approveContent: true, editContent: false, moderateCivic: true }
+    };
+
+    // Small crisp SVG icon set
+    const IC = {
+      sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>',
+      moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+      dashboard: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+      inbox: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>',
+      shield: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+      hammer: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 20h20M5 20V8l7-4 7 4v12M9 20v-6h6v6"/></svg>',
+      news: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/></svg>',
+      calendar: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+      folder: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>',
+      heart: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+      image: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+      database: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>',
+      settings: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+    };
+
+    // Baseline fallback dataset matching index.html schema (used only if localStorage is empty)
+    const SEED_DATA = {
+      reps: [
+        { id:'o-dc', unit:'জেলা প্রশাসকের কার্যালয়, নড়াইল', role:'জেলা প্রশাসক (DC)', upazila:'all', cat:'admin', address:'কালেক্টরেট ভবন, নড়াইল সদর–৭৫০০', hours:'রবি–বৃহস্পতি ৯টা–৫টা', name:'', phone:'', source:'narail.gov.bd', verified:true, lastVerified:'2027-01-01' },
+        { id:'o-sp', unit:'পুলিশ সুপারের কার্যালয়, নড়াইল', role:'পুলিশ সুপার (SP)', upazila:'all', cat:'police', address:'পুলিশ সুপারের কার্যালয়, নড়াইল সদর', hours:'২৪/৭ জরুরি (৯৯৯)', name:'', phone:'', source:'police.narail.gov.bd', verified:true, lastVerified:'2027-01-01' },
+        { id:'o-s-uno', unit:'নড়াইল সদর উপজেলা পরিষদ ও ভূমি অফিস', role:'UNO / AC Land', upazila:'sadar', cat:'admin', address:'উপজেলা কমপ্লেক্স, নড়াইল সদর', hours:'রবি–বৃহস্পতি ৯টা–৫টা', name:'', phone:'', source:'narailsadar.narail.gov.bd', verified:true, lastVerified:'2027-01-01' },
+        { id:'o-l-uno', unit:'লোহাগড়া উপজেলা পরিষদ ও ভূমি অফিস', role:'UNO / AC Land', upazila:'lohagara', cat:'admin', address:'উপজেলা কমপ্লেক্স, লোহাগড়া–৭৫১০', hours:'রবি–বৃহস্পতি ৯টা–৫টা', name:'', phone:'', source:'lohagara.narail.gov.bd', verified:true, lastVerified:'2027-01-01' },
+        { id:'o-k-uno', unit:'কালিয়া উপজেলা পরিষদ ও ভূমি অফিস', role:'UNO / AC Land', upazila:'kalia', cat:'admin', address:'উপজেলা কমপ্লেক্স, কালিয়া–৭৫২০', hours:'রবি–বৃহস্পতি ৯টা–৫টা', name:'', phone:'', source:'kalia.narail.gov.bd', verified:true, lastVerified:'2027-01-01' },
+        { id:'o-fire', unit:'ফায়ার সার্ভিস ও সিভিল ডিফেন্স, নড়াইল', role:'অগ্নিনির্বাপণ ও উদ্ধার স্টেশন', upazila:'sadar', cat:'fire', address:'নড়াইল সদর ফায়ার স্টেশন', hours:'২৪ ঘণ্টা', name:'', phone:'102', source:'fireservice.gov.bd', verified:true, lastVerified:'2027-01-01' }
+      ],
+      health: [
+        { id:'h-sadar', bn:'নড়াইল জেলা হাসপাতাল (সদর হাসপাতাল)', en:'Narail District Hospital (100-Bed)', type:'govt', upazila:'sadar', address:'নড়াইল সদর–৭৫০০ (DGHS: 10001913)', lat:23.1656, lng:89.5015, hours:'২৪ ঘণ্টা জরুরি ও ইনডোর', services:'জরুরি বিভাগ, মেডিসিন, সার্জারি, গাইনি, শিশু', email:'narail@hospi.dghs.gov.bd', phone:'', source:'DGHS Bangladesh', verified:true, lastVerified:'2027-01-01', photo:'' },
+        { id:'h-loh', bn:'লোহাগড়া উপজেলা স্বাস্থ্য কমপ্লেক্স', en:'Lohagara Upazila Health Complex', type:'govt', upazila:'lohagara', address:'লোহাগড়া সদর–৭৫১০, নড়াইল', lat:23.1842, lng:89.6470, hours:'২৪ ঘণ্টা জরুরি বিভাগ', services:'উপজেলা সরকারি চিকিৎসা ও মাতৃস্বাস্থ্য', email:'', phone:'', source:'DGHS Khulna', verified:true, lastVerified:'2027-01-01', photo:'' },
+        { id:'h-kal', bn:'কালিয়া উপজেলা স্বাস্থ্য কমপ্লেক্স', en:'Kalia Upazila Health Complex', type:'govt', upazila:'kalia', address:'কালিয়া সদর–৭৫২০, নড়াইল', lat:23.0355, lng:89.6318, hours:'২৪ ঘণ্টা জরুরি বিভাগ', services:'উপজেলা সরকারি চিকিৎসা ও শিশু স্বাস্থ্য', email:'', phone:'', source:'DGHS Khulna', verified:true, lastVerified:'2027-01-01', photo:'' }
+      ],
+      education: [
+        { id:'e-118527', bn:'নড়াইল সরকারি ভিক্টোরিয়া কলেজ', en:'Narail Govt. Victoria College', type:'college', upazila:'sadar', eiin:'118527', est:'1886', address:'কলেজ রোড, নড়াইল সদর', lat:23.1626, lng:89.4994, website:'https://www.ngvc.edu.bd', facilities:'সরকারি · এইচএসসি, অনার্স ও মাস্টার্স', source:'BANBEIS / EduportalBD', verified:true, lastVerified:'2027-01-01', photo:'', photoCredit:'' },
+        { id:'e-118525', bn:'নড়াইল সরকারি মহিলা কলেজ', en:'Narail Govt. Mohila College', type:'college', upazila:'sadar', eiin:'118525', est:'1986', address:'দুর্গাপুর, নড়াইল সদর', lat:23.1690, lng:89.5020, website:'https://ngmcollege.edu.bd', facilities:'সরকারি নারী উচ্চশিক্ষা', source:'BANBEIS / EduportalBD', verified:true, lastVerified:'2027-01-01', photo:'', photoCredit:'' },
+        { id:'e-118437', bn:'লোহাগড়া সরকারি আদর্শ মহাবিদ্যালয়', en:'Lohagara Govt. Adarsha College', type:'college', upazila:'lohagara', eiin:'118437', est:'1968', address:'লোহাগড়া সদর–৭৫১০', lat:23.1852, lng:89.6512, website:'', facilities:'সরকারি · এইচএসসি ও অনার্স', source:'BANBEIS / EduportalBD', verified:true, lastVerified:'2027-01-01', photo:'', photoCredit:'' },
+        { id:'e-118385', bn:'সরকারি শহীদ আবদুস সালাম ডিগ্রি কলেজ', en:'Govt. Shaheed Abdus Salam Degree College', type:'college', upazila:'kalia', eiin:'118385', est:'1972', address:'কালিয়া সদর–৭৫২০', lat:23.0342, lng:89.6345, website:'', facilities:'সরকারি · এইচএসসি ও স্নাতক ডিগ্রি', source:'BANBEIS / EduportalBD', verified:true, lastVerified:'2027-01-01', photo:'', photoCredit:'' }
+      ],
+      businesses: [
+        { id:'b-rupganj', bn:'রূপগঞ্জ ঐতিহ্যবাহী বাজার', en:'Rupganj Historic Bazar', cat:'shopping', upazila:'sadar', address:'রূপগঞ্জ, নড়াইল সদর–৭৫০০', hours:'সকাল ৮টা–রাত ৯টা', services:'কাঁচাবাজার, মুদি, কাপড় ও মিষ্টান্ন', phone:'', lat:23.1670, lng:89.5082, verified:true, source:'District Gazetteer', lastVerified:'2027-01-01', photo:'' },
+        { id:'b-lohbazar', bn:'লোহাগড়া বাজার ও বাণিজ্য কেন্দ্র', en:'Lohagara Bazar', cat:'shopping', upazila:'lohagara', address:'লোহাগড়া সদর–৭৫১০', hours:'প্রতিদিন (হাট: সোম ও বৃহস্পতি)', services:'কৃষিপণ্য ও পাইকারি বাজার', phone:'', lat:23.1848, lng:89.6502, verified:true, source:'Lohagara Records', lastVerified:'2027-01-01', photo:'' },
+        { id:'b-kalbazar', bn:'কালিয়া সদর বাজার ও মৎস্য আড়ত', en:'Kalia Sadar Bazar', cat:'agriculture', upazila:'kalia', address:'কালিয়া সদর–৭৫২০', hours:'প্রতিদিন (হাট: মঙ্গল ও শনি)', services:'মৎস্য ও কৃষিপণ্য', phone:'', lat:23.0338, lng:89.6330, verified:true, source:'Kalia Records', lastVerified:'2027-01-01', photo:'' }
+      ],
+      news: [
+        { id:'n1', cat:'govt', upazila:'all', status:'approved', date:'2026-12-28', titleBn:'নড়াইল জেলা পোর্টাল ও ডিজিটাল সেবা নির্দেশিকা', titleEn:'Narail District Portal & Public Digital Services Guide', summaryBn:'জন্মনিবন্ধন, ই-পর্চা ও নাগরিক সনদের জন্য ইউনিয়ন ডিজিটাল সেন্টার (UDC) ব্যবহারের নির্দেশনা।', summaryEn:'Use local UDC and narail.gov.bd for public certificates.', sourceName:'Narail District Portal', sourceUrl:'https://www.narail.gov.bd', approvedBy:'Super Admin', photo:'' },
+        { id:'n2', cat:'emergency', upazila:'all', status:'approved', date:'2026-12-18', titleBn:'জরুরি প্রয়োজনে ৯৯৯, ৩৩৩, দুদক ১০৬ এবং ১৬২৬৩ চালু রয়েছে', titleEn:'24/7 Emergency Services 999, 333, ACC 106 & 16263 Active', summaryBn:'জাতীয় টোল-ফ্রি হটলাইনসমূহ ২৪ ঘণ্টা সচল রয়েছে।', summaryEn:'National toll-free hotlines active 24/7.', sourceName:'National Emergency 999', sourceUrl:'https://nhd.gov.bd', approvedBy:'Super Admin', photo:'' },
+        { id:'n-draft-1', cat:'education', upazila:'sadar', status:'pending', date:'2027-01-01', titleBn:'[খসড়া] নড়াইল সরকারি ভিক্টোরিয়া কলেজ ভর্তি ও পরীক্ষার তথ্য', titleEn:'[Draft] Victoria College Academic Notice', summaryBn:'অ্যাডমিন অনুমোদনের অপেক্ষায় থাকা খসড়া সংবাদ।', summaryEn:'Pending draft awaiting Admin approval.', sourceName:'Community Draft', sourceUrl:'https://www.ngvc.edu.bd', approvedBy:'', photo:'' }
+      ],
+      events: [
+        { id:'ev1', upazila:'sadar', dateBn:'শীতকাল (বার্ষিক)', dateEn:'Winter (Annual)', titleBn:'ঐতিহ্যবাহী সুলতান মেলা', titleEn:'Annual Sultan Mela', placeBn:'সুলতান মঞ্চ / ভিক্টোরিয়া কলেজ মাঠ', placeEn:'Sultan Mancha / Victoria College Ground', descBn:'চিত্রকলা প্রদর্শনী, লোকসংগীত ও গ্রামীণ ঐতিহ্যের উৎসব।', descEn:'Art exhibition, folk music & heritage festival.' },
+        { id:'ev2', upazila:'sadar', dateBn:'ফেব্রুয়ারি ও ডিসেম্বর', dateEn:'Feb & Dec', titleBn:'কবিয়াল বিজয় সরকার স্মরণোৎসব', titleEn:'Kobiyal Bijoy Sarkar Commemoration', placeBn:'ডুমদি / নড়াইল সদর', placeEn:'Dumdi / Narail Sadar', descBn:'বাউল ও বিচ্ছেদ গানের আসর।', descEn:'Baul and folk song gatherings.' }
+      ],
+      devProjects: [
+        { id:'dev-n806', upazila:'all', status:'ongoing', progress:78, bn:'মধুমতী (কালনা) সেতু – নড়াইল – যশোর মহাসড়ক (N806) উন্নয়ন', en:'N806 Highway Upgrade', locationBn:'কালনা – লোহাগড়া – নড়াইল সদর', locationEn:'Kalna – Lohagara – Sadar', agency:'RHD', timeline:'চলমান', lat:23.1765, lng:89.5840, descBn:'সড়ক প্রশস্তকরণ ও নিরাপত্তা সাইন স্থাপন।', descEn:'Widening & safety signage.', source:'RHD', verified:true, lastUpdated:'2027-01-01', photo:'' },
+        { id:'dev-chitra-bank', upazila:'sadar', status:'ongoing', progress:62, bn:'চিত্রা নদীর তীর সংরক্ষণ ও ড্রেনেজ উন্নয়ন', en:'Chitra Riverbank Protection', locationBn:'রূপগঞ্জ – সুলতান ঘাট', locationEn:'Rupganj – Sultan Ghat', agency:'BWDB', timeline:'চলমান', lat:23.1682, lng:89.5108, descBn:'ভাঙন রোধ ও শহরের ড্রেনেজ সংস্কার।', descEn:'Riverbank protection & urban drainage.', source:'BWDB', verified:true, lastUpdated:'2027-01-01', photo:'' },
+        { id:'dev-kalia-bridge', upazila:'kalia', status:'ongoing', progress:68, bn:'কালিয়া–নড়াগাতি সড়ক সংযোগ উন্নয়ন', en:'Kalia–Naragati Road Connectivity', locationBn:'কালিয়া – নড়াগাতি', locationEn:'Kalia – Naragati', agency:'LGED', timeline:'চলমান', lat:23.0480, lng:89.6480, descBn:'সড়ক ও সেতু সংযোগ উন্নয়ন।', descEn:'Road & bridge connectivity.', source:'LGED', verified:true, lastUpdated:'2027-01-01', photo:'' },
+        { id:'dev-kalna-done', upazila:'lohagara', status:'completed', progress:100, bn:'মধুমতী (কালনা) ৬-লেন আর্চ সেতু প্রকল্প', en:'Madhumati (Kalna) 6-Lane Bridge', locationBn:'কালনা পয়েন্ট, লোহাগড়া', locationEn:'Kalna Point, Lohagara', agency:'RHD', timeline:'সম্পন্ন (২০২২)', lat:23.2266, lng:89.7089, descBn:'৬৯০ মিটার দীর্ঘ ৬-লেনের সেতু চালু রয়েছে।', descEn:'690m 6-lane network-arch bridge.', source:'RHD', verified:true, lastUpdated:'2027-01-01', photo:'' },
+        { id:'dev-pending-demo', upazila:'lohagara', status:'planned', progress:10, bn:'[যাচাই অপেক্ষমাণ] ইতনা ইউনিয়ন সংযোগ সড়ক মেরামত', en:'[Pending] Itna Union Connecting Road', locationBn:'ইতনা, লোহাগড়া', locationEn:'Itna, Lohagara', agency:'LGED লোহাগড়া', timeline:'নাগরিক প্রস্তাব', lat:23.1645, lng:89.6880, descBn:'বর্ষায় ক্ষতিগ্রস্ত গ্রামীণ সড়ক মেরামতের প্রস্তাব।', descEn:'Citizen update awaiting admin verification.', source:'Citizen Report', verified:false, lastUpdated:'2027-01-01', photo:'' }
+      ],
+      corruptionReports: [
+        { id:'acw-guide-1', track:'ACW-1001', upazila:'sadar', cat:'রাস্তা/সেতু কাজের মান', titleBn:'[নমুনা] সড়ক কার্পেটিং ও ড্রেন নির্মাণ কাজে গুণগত মান যাচাই', titleEn:'[Sample] Road Carpeting Quality Audit', location:'নড়াইল সদর পৌরসভা', detailsBn:'নিম্নমানের সামগ্রী ব্যবহার হলে ছবি ও লোকেশনসহ রিপোর্ট করুন।', detailsEn:'Report substandard materials with evidence.', date:'2027-01-01', status:'পর্যালোচনাধীন', approved:true, confirms:4, photo:'', anonymous:true },
+        { id:'acw-pending-1', track:'ACW-2041', upazila:'lohagara', cat:'সরকারি সেবায় অবৈধ অর্থ', titleBn:'[অনুমোদন অপেক্ষমাণ] সেবাকেন্দ্রে অতিরিক্ত ফি দাবির অভিযোগ', titleEn:'[Pending] Extra Fee Demand Report', location:'লোহাগড়া ইউনিয়ন পর্যায়', detailsBn:'নির্ধারিত ফি-এর বাইরে অতিরিক্ত অর্থ দাবির অভিযোগ। মডারেটরের যাচাই প্রয়োজন।', detailsEn:'Citizen report pending moderation review.', date:'2027-01-01', status:'পর্যালোচনাধীন', approved:false, confirms:1, photo:'', anonymous:true }
+      ],
+      donors: [
+        { id:'d1', name:'স্বেচ্ছাসেবী রক্তদাতা ০১', grp:'O+', upazila:'sadar', last:'2026-08-12', phone:'', showPhone:false, demo:true },
+        { id:'d2', name:'স্বেচ্ছাসেবী রক্তদাতা ০২', grp:'A+', upazila:'lohagara', last:'2026-11-28', phone:'', showPhone:false, demo:true }
+      ],
+      oxygen: [
+        { id:'ox1', name:'সদর স্বেচ্ছাসেবী অক্সিজেন ব্যাংক', upazila:'sadar', count:4, phone:'' },
+        { id:'ox2', name:'লোহাগড়া অক্সিজেন সহায়তা', upazila:'lohagara', count:2, phone:'' },
+        { id:'ox3', name:'কালিয়া অক্সিজেন ডেস্ক', upazila:'kalia', count:1, phone:'' }
+      ],
+      doctors: [
+        { id:'dr1', name:'মেডিসিন বিশেষজ্ঞ (নমুনা)', spec:'মেডিসিন', upazila:'sadar', place:'সদর হাসপাতাল এলাকা', running:true },
+        { id:'dr2', name:'শিশু রোগ বিশেষজ্ঞ (নমুনা)', spec:'শিশু', upazila:'lohagara', place:'লোহাগড়া বাজার', running:false }
+      ],
+      issues: [
+        { id:'is1', track:'NRL-1001', cat:'সড়ক', title:'রূপগঞ্জ সড়কের পাশে ড্রেনেজ পরিষ্কার প্রয়োজন', upazila:'sadar', status:'পর্যালোচনাধীন' }
+      ],
+      feeders: [
+        { id:'f1', name:'নড়াইল সদর ফিডার–১', upazila:'sadar', on:12, off:2, ts:'আজ' },
+        { id:'f2', name:'লোহাগড়া ফিডার–১', upazila:'lohagara', on:8, off:3, ts:'আজ' },
+        { id:'f3', name:'কালিয়া ফিডার–১', upazila:'kalia', on:5, off:4, ts:'আজ' }
+      ],
+      market: [
+        { item:'মিনিকেট চাল (কেজি)', s:72, l:74, k:73 },
+        { item:'রুই মাছ দেশি (কেজি)', s:340, l:320, k:300 },
+        { item:'খেজুরের পাটালি গুড় (কেজি)', s:380, l:360, k:350 },
+        { item:'গরুর দুধ (লিটার)', s:80, l:75, k:70 }
+      ],
+      tolets: [
+        { id:'tl1', title:'নড়াইল সদর এলাকায় ফ্যামিলি বাসা', type:'Family', upazila:'sadar', rent:8500, contactNote:'যাচাইকৃত নম্বর যুক্ত করুন' }
+      ],
+      lost: [],
+      reviews: {},
+      customPhotos: {},
+      submissions: [
+        { id:'sub-demo-1', type:'photo', upazila:'sadar', title:'সুলতান ঘাটের বিকেলের ছবি', details:'চিত্রা নদীর পাড়ে নতুন ছবি', credit:'স্থানীয় নাগরিক', photo:'', date:'2027-01-01', status:'pending' }
+      ],
+      reports: [
+        { id:'rep-demo-1', target:'নড়াইল সরকারি উচ্চ বিদ্যালয়', reason:'প্রধান শিক্ষকের দাপ্তরিক ফোন নম্বর আপডেট করা প্রয়োজন।', date:'2027-01-01', status:'open' }
+      ],
+      auditLog: [
+        { ts:'2027-01-01 09:00', role:'Super Admin', action:'Admin Console connected to NARAIL CONNECT schema (v3)' }
+      ]
+    };
+
+    // Global application state
+    const state = {
+      lang: 'bn',
+      theme: 'light',
+      tab: 'overview',
+      dirTab: 'govt',
+      dirSearch: '',
+      dirUp: 'all',
+      civicTab: 'donors',
+      watchFilterUp: 'all',
+      watchFilterStatus: 'all',
+      acwFilterUp: 'all',
+      globalQuery: '',
+      auditSearch: '',
+      session: null,
+      rootStore: null,
+      data: null,
+      settings: { apiEndpoint: '', customPins: { ...DEFAULT_PINS } }
+    };
+
+    // Safe escaping & helper utilities
+    const esc = v => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    const safeUrl = u => {
+      try {
+        const s = String(u || '').trim();
+        return (s.startsWith('https://') || s.startsWith('http://') || s.startsWith('data:image/')) ? s : '';
+      } catch { return ''; }
+    };
+    const t = (bn, en) => state.lang === 'bn' ? bn : en;
+    const upName = u => ({ all: t('সকল নড়াইল','All Narail'), sadar: t('নড়াইল সদর','Narail Sadar'), lohagara: t('লোহাগড়া','Lohagara'), kalia: t('কালিয়া ও নড়াগাতি','Kalia & Naragati') }[u] || u || '—');
+    const can = perm => !!(state.session && ROLE_PERMS[state.session.role]?.[perm]);
+
+    // Load settings safely
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(ADMIN_SETTINGS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.settings = {
+            apiEndpoint: parsed.apiEndpoint || '',
+            customPins: { ...DEFAULT_PINS, ...(parsed.customPins || {}) }
+          };
+        }
+      } catch (err) {
+        console.warn('Could not load admin settings:', err);
+      }
+    }
+
+    function saveSettings() {
+      try { localStorage.setItem(ADMIN_SETTINGS_KEY, JSON.stringify(state.settings)); } catch (err) {}
+    }
+
+    // Load shared NARAIL CONNECT data from localStorage
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.rootStore = parsed;
+          state.lang = parsed.lang || 'bn';
+          state.theme = parsed.theme || 'light';
+          state.data = normalizeData(parsed.data);
+          return true;
+        }
+      } catch (err) {
+        console.warn('Failed reading shared store:', err);
+      }
+      // Fallback seed so preview & first-time usage work immediately
+      state.rootStore = { lang: 'bn', theme: 'light', lowData: false, favorites: [], checked: {}, data: JSON.parse(JSON.stringify(SEED_DATA)) };
+      state.data = state.rootStore.data;
+      return false;
+    }
+
+    // Ensure every array/object bucket exists even when importing older backups
+    function normalizeData(d) {
+      const base = JSON.parse(JSON.stringify(SEED_DATA));
+      const src = d && typeof d === 'object' ? d : {};
+      const keys = ['reps','health','education','businesses','news','events','devProjects','corruptionReports','donors','oxygen','doctors','issues','feeders','market','tolets','lost','submissions','reports','auditLog'];
+      const out = {};
+      keys.forEach(k => { out[k] = Array.isArray(src[k]) ? src[k] : []; });
+      out.reviews = (src.reviews && typeof src.reviews === 'object') ? src.reviews : {};
+      out.customPhotos = (src.customPhotos && typeof src.customPhotos === 'object') ? src.customPhotos : {};
+      // Preserve seed fallback only if completely empty store
+      if (!Object.keys(src).length) return base;
+      return out;
+    }
+
+    // Persist directly back to the exact STORE_KEY read by index.html
+    function persistStore() {
+      try {
+        state.rootStore = {
+          ...(state.rootStore || {}),
+          lang: state.lang,
+          theme: state.theme,
+          data: state.data
+        };
+        localStorage.setItem(STORE_KEY, JSON.stringify(state.rootStore));
+      } catch (err) {
+        showToast(t('স্টোরেজ পূর্ণ! পুরোনো ছবি মুছে বা JSON ব্যাকআপ নিন।', 'Storage quota nearly full! Export JSON backup or clean media.'));
+      }
+    }
+
+    // Record audit entry
+    function audit(action) {
+      state.data.auditLog.unshift({
+        ts: new Date().toLocaleString('en-GB', { hour12: false }),
+        role: state.session?.role || 'System',
+        action: String(action)
+      });
+      if (state.data.auditLog.length > 150) state.data.auditLog.length = 150;
+      persistStore();
+    }
+
+    // Toast notification (never uses alert)
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // Safe clipboard copy using execCommand for iframe compatibility
+    function copyText(txt, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(successMsg || t('কপি করা হয়েছে', 'Copied to clipboard'));
+      } catch (err) {
+        showToast(t('কপি করা যায়নি', 'Copy failed'));
+      }
+    }
+
+    // Compress uploaded image files into lightweight JPEG data URLs for localStorage
+    function compressImage(file, maxW = 860, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) return reject(new Error('Invalid image'));
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Estimate localStorage byte usage
+    function getStorageStats() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY) || '';
+        const bytes = new Blob([raw]).size;
+        const kb = (bytes / 1024).toFixed(1);
+        const pct = Math.min(100, Math.round((bytes / (5 * 1024 * 1024)) * 100));
+        return { bytes, kb, pct };
+      } catch {
+        return { bytes: 0, kb: '0.0', pct: 0 };
+      }
+    }
+
+    // Calculate counts for pending moderation badge
+    function getPendingCounts() {
+      const news = state.data.news.filter(n => n.status === 'pending').length;
+      const dev = state.data.devProjects.filter(d => d.verified === false).length;
+      const acw = state.data.corruptionReports.filter(c => !c.approved).length;
+      const subs = state.data.submissions.filter(s => s.status === 'pending').length;
+      const reps = state.data.reports.filter(r => r.status === 'open').length;
+      const revs = Object.values(state.data.reviews || {}).flat().filter(r => !r.approved).length;
+      return { news, dev, acw, subs, reps, revs, total: news + dev + acw + subs + reps + revs };
+    }
+
+    /* =====================================================================
+       THEME, LANGUAGE & AUTHENTICATION
+       ===================================================================== */
+    function applyThemeAndLang() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      document.documentElement.lang = state.lang;
+      const icon = state.theme === 'dark' ? IC.sun : IC.moon;
+      const loginIcon = document.getElementById('loginThemeIcon');
+      const topIcon = document.getElementById('topThemeIcon');
+      if (loginIcon) loginIcon.innerHTML = icon;
+      if (topIcon) topIcon.innerHTML = icon;
+
+      document.getElementById('loginLangBtn').textContent = state.lang === 'bn' ? 'EN' : 'বাং';
+      document.getElementById('topLangBtn').textContent = state.lang === 'bn' ? 'EN' : 'বাং';
+      document.getElementById('loginSubBrand').textContent = t('অ্যাডমিন কমান্ড সেন্টার', 'Admin Command Center');
+      document.getElementById('loginHeroTitle').textContent = t('নড়াইল জেলা পোর্টালের পূর্ণ নিয়ন্ত্রণ ও মডারেশন', 'Complete Control & Moderation for Narail District');
+      document.getElementById('loginHeroDesc').textContent = t('সংবাদ অনুমোদন, উন্নয়ন প্রকল্পের অগ্রগতি, দুর্নীতি প্রতিরোধ রিপোর্ট, ২৩টি কলেজ ও সরকারি ডিরেক্টরি, রক্তদাতা এবং JSON ব্যাকআপ — সবকিছু এক জায়গায়।', 'Approve news, update development progress, moderate anti-corruption reports, manage directories, and export backups from one unified dashboard.');
+      document.getElementById('loginFormTitle').textContent = t('অ্যাডমিন সাইন-ইন', 'Admin Sign-In');
+      document.getElementById('loginFormSub').textContent = t('আপনার দায়িত্ব (Role) নির্বাচন করে পিন প্রদান করুন', 'Select your role and enter your access PIN');
+      document.getElementById('lblLoginRole').textContent = t('ব্যবহারকারীর ভূমিকা (Role)', 'Role');
+      document.getElementById('lblLoginPin').textContent = t('অ্যাক্সেস পিন (PIN)', 'Access PIN');
+      document.getElementById('loginSubmitLbl').textContent = t('কমান্ড সেন্টারে প্রবেশ করুন', 'Enter Command Center');
+      document.getElementById('sideLogoutLbl').textContent = t('লগআউট করুন', 'Sign Out');
+      document.getElementById('topBackupLbl').textContent = t('ব্যাকআপ', 'Backup');
+      document.getElementById('syncStatusTxt').textContent = t('লোকাল সিঙ্ক সক্রিয়', 'Local Sync Active');
+      document.getElementById('globalSearch').placeholder = t('যেকোনো রেকর্ড খুঁজুন...', 'Search any record...');
+    }
+
+    function setLang(l) {
+      state.lang = l;
+      persistStore();
+      applyThemeAndLang();
+      if (state.session) {
+        renderSidebar();
+        renderWorkspace();
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      persistStore();
+      applyThemeAndLang();
+      if (state.session && state.tab === 'overview') renderOverviewCharts();
+    }
+
+    function togglePinVisibility() {
+      const inp = document.getElementById('loginPin');
+      const btn = document.getElementById('pinToggleBtn');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = t('লুকান', 'Hide');
+      } else {
+        inp.type = 'password';
+        btn.textContent = t('দেখুন', 'Show');
+      }
+    }
+
+    function fillDemoLogin(role, pin) {
+      document.getElementById('loginRole').value = role;
+      document.getElementById('loginPin').value = pin;
+      document.getElementById('loginError').classList.add('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const role = document.getElementById('loginRole').value;
+      const pin = document.getElementById('loginPin').value.trim();
+      const expected = state.settings.customPins[role] || DEFAULT_PINS[role];
+      const errBox = document.getElementById('loginError');
+
+      if (pin !== expected) {
+        errBox.textContent = t('ভুল পিন! অনুগ্রহ করে সঠিক পিন দিন।', 'Invalid PIN! Please try again.');
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      state.session = { role, loginAt: new Date().toISOString() };
+      sessionStorage.setItem('nc_admin_session', JSON.stringify(state.session));
+      audit(`Signed into Admin Console as ${role}`);
+      enterApp();
+    }
+
+    function enterApp() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      document.getElementById('sideUserRole').textContent = state.session.role;
+      renderSidebar();
+      renderWorkspace();
+    }
+
+    function logout() {
+      audit(`Signed out (${state.session?.role || 'Unknown'})`);
+      state.session = null;
+      sessionStorage.removeItem('nc_admin_session');
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+      document.getElementById('loginPin').value = '';
+      showToast(t('সফলভাবে লগআউট হয়েছে', 'Signed out successfully'));
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('sidebarOverlay');
+      sb.classList.toggle('-translate-x-full', !open);
+      ov.classList.toggle('hidden', !open);
+    }
+
+    /* =====================================================================
+       SIDEBAR NAVIGATION & GLOBAL SEARCH
+       ===================================================================== */
+    function getNavItems() {
+      const pending = getPendingCounts();
+      return [
+        { id:'overview',  ic:IC.dashboard, bn:'ড্যাশবোর্ড',          en:'Overview',              badge: 0 },
+        { id:'queue',     ic:IC.inbox,     bn:'অনুমোদন কিউ',        en:'Moderation Queue',      badge: pending.total, red: true },
+        { id:'acw',       ic:IC.shield,    bn:'দুর্নীতি প্রতিরোধ',   en:'Anti-Corruption Watch', badge: pending.acw, red: true },
+        { id:'dev',       ic:IC.hammer,    bn:'উন্নয়ন প্রকল্প',       en:'Development Works',     badge: pending.dev },
+        { id:'news',      ic:IC.news,      bn:'সংবাদ ও নোটিশ',      en:'News & Notices',        badge: pending.news },
+        { id:'events',    ic:IC.calendar,  bn:'অনুষ্ঠানমালা',        en:'Events Calendar',       badge: 0 },
+        { id:'directory', ic:IC.folder,    bn:'জেলা ডিরেক্টরি',      en:'District Directories',  badge: 0 },
+        { id:'civic',     ic:IC.heart,     bn:'নাগরিক সেবা',         en:'Civic Services',        badge: 0 },
+        { id:'media',     ic:IC.image,     bn:'ছবি ও মিডিয়া',        en:'Media & Photos',        badge: 0 },
+        { id:'backup',    ic:IC.database,  bn:'ব্যাকআপ ও ডিপ্লয়',    en:'Backup & Deploy',       badge: 0 },
+        { id:'settings',  ic:IC.settings,  bn:'অডিট লগ ও সেটিংস',   en:'Audit Log & Settings',  badge: 0 }
+      ];
+    }
+
+    function renderSidebar() {
+      const items = getNavItems();
+      document.getElementById('sidebarNav').innerHTML = items.map(item => {
+        const active = state.tab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')"
+                  class="w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl font-medium transition text-left ${active ? 'bg-goldBrand text-tealDark font-bold shadow-sm' : 'text-parchment/80 hover:bg-white/10 hover:text-white'}">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="shrink-0">${item.ic}</span>
+              <span class="truncate">${t(item.bn, item.en)}</span>
+            </span>
+            ${item.badge > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold tabular-nums shrink-0 ${active ? 'bg-tealBrand text-parchment' : (item.red ? 'bg-crimsonBrand text-white' : 'bg-goldLight/25 text-goldLight')}">${item.badge}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(id) {
+      state.tab = id;
+      state.globalQuery = '';
+      document.getElementById('globalSearch').value = '';
+      toggleMobileSidebar(false);
+      renderSidebar();
+      renderWorkspace();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleGlobalSearch(q) {
+      state.globalQuery = q.trim().toLowerCase();
+      if (state.globalQuery.length >= 2) {
+        renderGlobalSearchResults();
+      } else {
+        renderWorkspace();
+      }
+    }
+
+    function renderGlobalSearchResults() {
+      const q = state.globalQuery;
+      const results = [];
+      state.data.news.forEach(n => { if (`${n.titleBn} ${n.titleEn} ${n.sourceName}`.toLowerCase().includes(q)) results.push({ type: t('সংবাদ','News'), title: t(n.titleBn, n.titleEn), sub: n.status, action: `switchTab('news')` }); });
+      state.data.devProjects.forEach(d => { if (`${d.bn} ${d.en} ${d.agency}`.toLowerCase().includes(q)) results.push({ type: t('উন্নয়ন','Dev'), title: t(d.bn, d.en), sub: `${d.progress}% · ${d.agency}`, action: `switchTab('dev')` }); });
+      state.data.corruptionReports.forEach(c => { if (`${c.track} ${c.titleBn} ${c.location} ${c.cat}`.toLowerCase().includes(q)) results.push({ type: 'ACW', title: `${c.track} — ${c.titleBn}`, sub: c.status, action: `switchTab('acw')` }); });
+      state.data.education.forEach(e => { if (`${e.bn} ${e.en} ${e.eiin}`.toLowerCase().includes(q)) results.push({ type: t('শিক্ষা','Edu'), title: `${t(e.bn, e.en)} (EIIN: ${e.eiin})`, sub: upName(e.upazila), action: `state.dirTab='education';state.dirSearch='${esc(e.eiin||e.bn)}';switchTab('directory')` }); });
+      state.data.reps.forEach(r => { if (`${r.unit} ${r.role} ${r.name} ${r.phone}`.toLowerCase().includes(q)) results.push({ type: t('সরকারি','Govt'), title: r.unit, sub: r.phone || r.role, action: `state.dirTab='govt';state.dirSearch='${esc(r.unit)}';switchTab('directory')` }); });
+      state.data.health.forEach(h => { if (`${h.bn} ${h.en} ${h.address}`.toLowerCase().includes(q)) results.push({ type: t('স্বাস্থ্য','Health'), title: t(h.bn, h.en), sub: upName(h.upazila), action: `state.dirTab='health';switchTab('directory')` }); });
+
+      document.getElementById('pageTitle').textContent = `${t('খোঁজার ফলাফল:','Search Results:')} "${q}"`;
+      document.getElementById('workspace').innerHTML = `
+        <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-bold text-sm">${t(`মোট ${results.length}টি ফলাফল পাওয়া গেছে`, `Found ${results.length} matching records`)}</h2>
+            <button onclick="document.getElementById('globalSearch').value='';handleGlobalSearch('');" class="px-3 py-1 rounded-full bg-sand dark:bg-[#152B27] text-xs font-semibold">${t('ফিল্টার মুছুন','Clear')}</button>
+          </div>
+          ${results.length ? `<div class="divide-y divide-black/10 dark:divide-white/10">
+            ${results.slice(0, 40).map(r => `
+              <button onclick="${r.action}" class="w-full py-3 flex items-center justify-between gap-3 text-left hover:bg-sand/50 dark:hover:bg-white/5 px-2 rounded-xl transition">
+                <div class="min-w-0">
+                  <div class="font-bold text-sm truncate">${esc(r.title)}</div>
+                  <div class="text-xs text-inkMuted dark:text-[#9DB1AA] truncate">${esc(r.sub)}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sand dark:bg-[#152B27] text-[11px] font-bold shrink-0">${esc(r.type)} →</span>
+              </button>
+            `).join('')}
+          </div>` : `<div class="text-center py-12 text-sm text-inkMuted">${t('কোনো মিল পাওয়া যায়নি।','No matching records found.')}</div>`}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       MAIN WORKSPACE DISPATCHER
+       ===================================================================== */
+    function renderWorkspace() {
+      const titles = {
+        overview: t('ড্যাশবোর্ড ওভারভিউ', 'Dashboard Overview'),
+        queue: t('ইউনিফাইড অনুমোদন কিউ', 'Unified Moderation Queue'),
+        acw: t('দুর্নীতি ও অনিয়ম প্রতিরোধ ডেস্ক', 'Anti-Corruption Watch'),
+        dev: t('উন্নয়ন প্রকল্প ট্র্যাকার', 'Development Works Tracker'),
+        news: t('সংবাদ ও পাবলিক নোটিশ', 'News & Public Notices'),
+        events: t('অনুষ্ঠান ও সাংস্কৃতিক ক্যালেন্ডার', 'Events Calendar'),
+        directory: t('জেলা ডিরেক্টরি ব্যবস্থাপনা', 'District Directories'),
+        civic: t('নাগরিক সেবা ও কমিউনিটি', 'Civic Services & Community'),
+        media: t('মিডিয়া, ছবি ও স্টোরেজ', 'Media & Uploaded Photos'),
+        backup: t('ব্যাকআপ, এক্সপোর্ট ও Cloudflare ডিপ্লয়', 'Backup, Export & Deploy'),
+        settings: t('অডিট লগ, রোল ও সেটিংস', 'Audit Log, Roles & Settings')
+      };
+      document.getElementById('pageTitle').textContent = titles[state.tab] || 'Admin';
+
+      switch (state.tab) {
+        case 'overview':  renderOverview(); break;
+        case 'queue':     renderQueue(); break;
+        case 'acw':       renderAcw(); break;
+        case 'dev':       renderDev(); break;
+        case 'news':      renderNews(); break;
+        case 'events':    renderEvents(); break;
+        case 'directory': renderDirectory(); break;
+        case 'civic':     renderCivic(); break;
+        case 'media':     renderMedia(); break;
+        case 'backup':    renderBackup(); break;
+        case 'settings':  renderSettings(); break;
+      }
+    }
+
+    /* =====================================================================
+       1. OVERVIEW DASHBOARD + D3.JS CHARTS
+       ===================================================================== */
+    function renderOverview() {
+      const p = getPendingCounts();
+      const totalDir = state.data.reps.length + state.data.health.length + state.data.education.length + state.data.businesses.length;
+      const approvedNews = state.data.news.filter(n => n.status === 'approved').length;
+      const ongoingDev = state.data.devProjects.filter(d => d.status === 'ongoing').length;
+      const st = getStorageStats();
+
+      const kpis = [
+        { lbl: t('অপেক্ষমাণ মডারেশন', 'Pending Queue'), val: p.total, sub: t('দ্রুত পর্যালোচনা প্রয়োজন', 'Needs review'), cls: p.total > 0 ? 'text-crimsonBrand' : 'text-emeraldBrand', go: 'queue' },
+        { lbl: t('চলমান উন্নয়ন কাজ', 'Ongoing Dev Works'), val: ongoingDev, sub: t(`মোট ${state.data.devProjects.length}টি প্রকল্প`, `${state.data.devProjects.length} total projects`), cls: 'text-goldBrand', go: 'dev' },
+        { lbl: t('দুর্নীতি রিপোর্ট', 'ACW Reports'), val: state.data.corruptionReports.length, sub: t(`${p.acw}টি যাচাই বাকি`, `${p.acw} pending approval`), cls: 'text-crimsonBrand', go: 'acw' },
+        { lbl: t('ডিরেক্টরি রেকর্ড', 'Directory Records'), val: totalDir, sub: t('সরকারি, স্বাস্থ্য, শিক্ষা ও বাজার', 'Govt, health, edu & markets'), cls: 'text-tealBrand dark:text-goldLight', go: 'directory' },
+        { lbl: t('প্রকাশিত সংবাদ', 'Published News'), val: approvedNews, sub: t(`${p.news}টি খসড়া অপেক্ষমাণ`, `${p.news} drafts pending`), cls: 'text-emeraldBrand', go: 'news' },
+        { lbl: t('স্টোরেজ ব্যবহার', 'Local Storage'), val: `${st.kb} KB`, sub: `${st.pct}% of 5 MB quota`, cls: 'text-blue-600 dark:text-blue-400', go: 'backup' }
+      ];
+
+      document.getElementById('workspace').innerHTML = `
+        <!-- KPI Cards Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
+          ${kpis.map(k => `
+            <button onclick="switchTab('${k.go}')" class="bg-white dark:bg-[#10221F] p-4 rounded-2xl border border-black/10 dark:border-white/10 hover:border-goldBrand transition text-left shadow-sm">
+              <div class="text-[11px] font-semibold text-inkMuted dark:text-[#9DB1AA] truncate">${k.lbl}</div>
+              <div class="text-2xl font-bold tabular-nums mt-1.5 ${k.cls}">${k.val}</div>
+              <div class="text-[11px] text-inkMuted dark:text-[#9DB1AA] mt-1 truncate">${k.sub}</div>
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Quick Actions Row -->
+        <div class="mt-5 flex flex-wrap gap-2">
+          <button onclick="openNewsModal()" class="px-4 py-2 rounded-full bg-tealBrand text-parchment dark:bg-goldBrand dark:text-tealDark text-xs font-bold hover:opacity-90 transition">+ ${t('নতুন সংবাদ লিখুন','Publish News')}</button>
+          <button onclick="openDevModal()" class="px-4 py-2 rounded-full bg-white dark:bg-[#10221F] border border-black/15 dark:border-white/15 hover:border-goldBrand text-xs font-bold transition">+ ${t('উন্নয়ন প্রকল্প যুক্ত','Add Dev Work')}</button>
+          <button onclick="openAcwModal()" class="px-4 py-2 rounded-full bg-crimsonBrand text-white text-xs font-bold hover:opacity-90 transition">+ ${t('অনিয়ম এন্ট্রি','Log ACW Report')}</button>
+          <button onclick="switchTab('queue')" class="px-4 py-2 rounded-full bg-white dark:bg-[#10221F] border border-black/15 dark:border-white/15 hover:border-goldBrand text-xs font-bold transition">${t('অনুমোদন কিউ খুলুন','Open Queue')} (${p.total})</button>
+        </div>
+
+        <!-- D3 Charts Row -->
+        <div class="grid lg:grid-cols-12 gap-5 mt-5">
+          <div class="lg:col-span-7 bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="font-bold text-sm">${t('উপজেলাভিত্তিক ডিরেক্টরি ও রেকর্ড বিশ্লেষণ', 'Records Distribution by Upazila')}</h2>
+                <p class="text-[11px] text-inkMuted dark:text-[#9DB1AA]">${t('সরকারি, স্বাস্থ্য, শিক্ষা, বাজার ও উন্নয়ন প্রকল্পের সমষ্টি', 'Combined count of verified listings & projects')}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-sand dark:bg-[#152B27] text-[10px] font-bold">D3 Live</span>
+            </div>
+            <div id="chartUpazila" class="w-full h-64"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="font-bold text-sm">${t('উন্নয়ন প্রকল্পের অগ্রগতির অবস্থা', 'Development Projects Status')}</h2>
+                <p class="text-[11px] text-inkMuted dark:text-[#9DB1AA]">${t('চলমান, সম্পন্ন ও পরিকল্পিত প্রকল্পের অনুপাত', 'Ongoing vs Completed vs Planned')}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emeraldBrand/15 text-emeraldBrand text-[10px] font-bold tabular-nums">${state.data.devProjects.length} ${t('টি','items')}</span>
+            </div>
+            <div id="chartDevStatus" class="w-full h-64 flex items-center justify-center"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Grid: Pending Highlights + Recent Audit Log -->
+        <div class="grid lg:grid-cols-2 gap-5 mt-5">
+          <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold text-sm">${t('সাম্প্রতিক অপেক্ষমাণ আবেদন', 'Latest Pending Items')}</h2>
+              <button onclick="switchTab('queue')" class="text-xs font-bold text-goldBrand hover:underline">${t('সব দেখুন','View All')} →</button>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              ${buildPendingPreviewHtml()}
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold text-sm">${t('সাম্প্রতিক অ্যাডমিন অ্যাক্টিভিটি', 'Recent Audit Activity')}</h2>
+              <button onclick="switchTab('settings')" class="text-xs font-bold text-goldBrand hover:underline">${t('পূর্ণ লগ','Full Log')} →</button>
+            </div>
+            <div class="space-y-2 text-xs">
+              ${state.data.auditLog.slice(0, 6).map(a => `
+                <div class="p-2.5 rounded-xl bg-parchment dark:bg-[#0B1C19] border border-black/5 dark:border-white/10 flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="font-bold text-copper dark:text-goldLight">${esc(a.role)}</span>
+                    <span class="mx-1 opacity-40">·</span>
+                    <span class="text-ink dark:text-[#F0ECE3]">${esc(a.action)}</span>
+                  </div>
+                  <span class="text-[10px] text-inkMuted tabular-nums shrink-0">${esc(a.ts)}</span>
+                </div>
+              `).join('') || `<div class="text-inkMuted py-4 text-center">${t('কোনো লগ নেই','No logs yet')}</div>`}
+            </div>
+          </div>
+        </div>
+      `;
+
+      renderOverviewCharts();
+    }
+
+    function buildPendingPreviewHtml() {
+      const items = [];
+      state.data.news.filter(n => n.status === 'pending').forEach(n => items.push({ badge: t('সংবাদ','News'), cls:'bg-goldBrand/15 text-copper dark:text-goldLight', title: t(n.titleBn, n.titleEn), fn: `switchTab('news')` }));
+      state.data.corruptionReports.filter(c => !c.approved).forEach(c => items.push({ badge: 'ACW', cls:'bg-crimsonBrand/15 text-crimsonBrand', title: `${c.track}: ${c.titleBn}`, fn: `switchTab('acw')` }));
+      state.data.devProjects.filter(d => d.verified === false).forEach(d => items.push({ badge: t('উন্নয়ন','Dev'), cls:'bg-blue-500/15 text-blue-600 dark:text-blue-400', title: d.bn, fn: `switchTab('dev')` }));
+      state.data.submissions.filter(s => s.status === 'pending').forEach(s => items.push({ badge: t('অবদান','Sub'), cls:'bg-emeraldBrand/15 text-emeraldBrand', title: s.title, fn: `switchTab('queue')` }));
+
+      if (!items.length) return `<div class="py-8 text-center text-inkMuted">${t('অভিনন্দন! কোনো অপেক্ষমাণ আইটেম নেই।','All caught up! No pending items.')}</div>`;
+      return items.slice(0, 5).map(i => `
+        <button onclick="${i.fn}" class="w-full p-2.5 rounded-xl bg-parchment dark:bg-[#0B1C19] border border-black/5 dark:border-white/10 hover:border-goldBrand flex items-center justify-between gap-2 text-left transition">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${i.cls}">${esc(i.badge)}</span>
+            <span class="font-semibold truncate">${esc(i.title)}</span>
+          </div>
+          <span class="text-goldBrand font-bold shrink-0">→</span>
+        </button>
+      `).join('');
+    }
+
+    // D3.js Charts with resize safety and dark mode colors
+    function renderOverviewCharts() {
+      if (typeof d3 === 'undefined') return;
+      try {
+        const isDark = state.theme === 'dark';
+        const txtCol = isDark ? '#CBD5E1' : '#334155';
+        const gridCol = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(20,35,32,0.08)';
+
+        // 1. Upazila Bar Chart
+        const c1 = document.getElementById('chartUpazila');
+        if (c1) {
+          c1.innerHTML = '';
+          const upazilas = ['sadar', 'lohagara', 'kalia', 'all'];
+          const chartData = upazilas.map(u => {
+            const count =
+              state.data.reps.filter(x => x.upazila === u).length +
+              state.data.health.filter(x => x.upazila === u).length +
+              state.data.education.filter(x => x.upazila === u).length +
+              state.data.businesses.filter(x => x.upazila === u).length +
+              state.data.devProjects.filter(x => x.upazila === u).length;
+            return { key: upName(u), val: count };
+          });
+
+          const width = Math.max(280, c1.clientWidth || 480);
+          const height = 240;
+          const margin = { top: 20, right: 16, bottom: 42, left: 38 };
+          const svg = d3.select(c1).append('svg').attr('width', '100%').attr('height', height).attr('viewBox', `0 0 ${width} ${height}`);
+
+          const x = d3.scaleBand().domain(chartData.map(d => d.key)).range([margin.left, width - margin.right]).padding(0.35);
+          const y = d3.scaleLinear().domain([0, Math.max(4, d3.max(chartData, d => d.val) * 1.15)]).nice().range([height - margin.bottom, margin.top]);
+
+          svg.append('g').attr('transform', `translate(${margin.left},0)`)
+            .call(d3.axisLeft(y).ticks(5).tickSize(-(width - margin.left - margin.right)))
+            .call(g => g.select('.domain').remove())
+            .call(g => g.selectAll('.tick line').attr('stroke', gridCol))
+            .call(g => g.selectAll('text').attr('fill', txtCol).style('font-size', '11px'));
+
+          const barColors = ['#0B2A26', '#C47D3B', '#1D7A56', '#536560'];
+          if (isDark) barColors[0] = '#34B382';
+
+          svg.selectAll('rect.bar').data(chartData).enter().append('rect')
+            .attr('x', d => x(d.key)).attr('y', d => y(d.val))
+            .attr('width', x.bandwidth()).attr('height', d => Math.max(2, y(0) - y(d.val)))
+            .attr('rx', 8).attr('fill', (d, i) => barColors[i % barColors.length]);
+
+          svg.selectAll('text.lbl').data(chartData).enter().append('text')
+            .attr('x', d => x(d.key) + x.bandwidth() / 2).attr('y', d => y(d.val) - 6)
+            .attr('text-anchor', 'middle').attr('fill', txtCol).style('font-size', '11px').style('font-weight', '700')
+            .text(d => d.val);
+
+          svg.append('g').attr('transform', `translate(0,${height - margin.bottom})`)
+            .call(d3.axisBottom(x))
+            .call(g => g.select('.domain').attr('stroke', gridCol))
+            .call(g => g.selectAll('.tick line').remove())
+            .call(g => g.selectAll('text').attr('fill', txtCol).style('font-size', '11px'));
+        }
+
+        // 2. Development Status Donut Chart
+        const c2 = document.getElementById('chartDevStatus');
+        if (c2) {
+          c2.innerHTML = '';
+          const ongoing = state.data.devProjects.filter(d => d.status === 'ongoing').length;
+          const completed = state.data.devProjects.filter(d => d.status === 'completed').length;
+          const planned = state.data.devProjects.filter(d => d.status === 'planned').length;
+          const pieData = [
+            { label: t('চলমান','Ongoing'), value: ongoing, color: '#C47D3B' },
+            { label: t('সম্পন্ন','Completed'), value: completed, color: '#1D7A56' },
+            { label: t('পরিকল্পিত','Planned'), value: planned, color: '#2563EB' }
+          ].filter(d => d.value > 0);
+
+          if (!pieData.length) {
+            c2.innerHTML = `<div class="text-xs text-inkMuted">${t('কোনো প্রকল্প নেই','No projects')}</div>`;
+            return;
+          }
+
+          const size = 210;
+          const radius = size / 2 - 12;
+          const wrap = d3.select(c2).append('div').attr('class', 'flex flex-col sm:flex-row items-center gap-5');
+          const svg = wrap.append('svg').attr('width', size).attr('height', size).append('g').attr('transform', `translate(${size/2},${size/2})`);
+          const pie = d3.pie().value(d => d.value).sort(null);
+          const arc = d3.arc().innerRadius(radius * 0.58).outerRadius(radius);
+
+          svg.selectAll('path').data(pie(pieData)).enter().append('path')
+            .attr('d', arc).attr('fill', d => d.data.color).attr('stroke', isDark ? '#10221F' : '#FFFFFF').attr('stroke-width', 2.5);
+
+          svg.append('text').attr('text-anchor', 'middle').attr('dy', '-0.1em')
+            .attr('fill', txtCol).style('font-size', '22px').style('font-weight', '700')
+            .text(state.data.devProjects.length);
+          svg.append('text').attr('text-anchor', 'middle').attr('dy', '1.3em')
+            .attr('fill', isDark ? '#9DB1AA' : '#536560').style('font-size', '11px')
+            .text(t('মোট প্রকল্প','Projects'));
+
+          const leg = wrap.append('div').attr('class', 'space-y-2 text-xs');
+          pieData.forEach(d => {
+            leg.append('div').attr('class', 'flex items-center gap-2')
+              .html(`<span style="width:10px;height:10px;border-radius:3px;background:${d.color};display:inline-block;"></span><span class="font-semibold">${esc(d.label)}:</span><span class="tabular-nums font-bold">${d.value}</span>`);
+          });
+        }
+      } catch (err) {
+        console.warn('D3 chart rendering skipped:', err);
+      }
+    }
+
+    /* =====================================================================
+       2. UNIFIED MODERATION QUEUE
+       ===================================================================== */
+    function renderQueue() {
+      const pNews = state.data.news.filter(n => n.status === 'pending');
+      const pAcw = state.data.corruptionReports.filter(c => !c.approved);
+      const pDev = state.data.devProjects.filter(d => d.verified === false);
+      const pSubs = state.data.submissions.filter(s => s.status === 'pending');
+      const pReps = state.data.reports.filter(r => r.status === 'open');
+      const pRevs = [];
+      Object.entries(state.data.reviews || {}).forEach(([pid, arr]) => {
+        (arr || []).filter(r => !r.approved).forEach(r => pRevs.push({ ...r, placeId: pid }));
+      });
+
+      const total = pNews.length + pAcw.length + pDev.length + pSubs.length + pReps.length + pRevs.length;
+
+      document.getElementById('workspace').innerHTML = `
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <p class="text-sm text-inkMuted dark:text-[#9DB1AA]">${t(`মোট ${total}টি আইটেম আপনার অনুমোদনের অপেক্ষায় রয়েছে।`, `${total} total items awaiting moderation.`)}</p>
+        </div>
+        ${total === 0 ? `
+          <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-12 text-center">
+            <div class="text-3xl mb-2">✓</div>
+            <div class="font-bold text-base">${t('সবকিছু যাচাই সম্পন্ন!', 'Moderation Queue is Clear!')}</div>
+            <p class="text-xs text-inkMuted mt-1">${t('বর্তমানে কোনো অপেক্ষমাণ সংবাদ, রিপোর্ট বা নাগরিক আবেদন নেই।', 'No pending drafts, reports, or submissions right now.')}</p>
+          </div>
+        ` : `<div class="space-y-5">
+          ${pAcw.length ? `<section class="space-y-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-crimsonBrand">${t('অপেক্ষমাণ দুর্নীতি/অনিয়ম রিপোর্ট','Pending Anti-Corruption Reports')} (${pAcw.length})</h2>
+            ${pAcw.map(c => `
+              <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-crimsonBrand/30 p-4 flex flex-wrap items-start justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap gap-1.5 mb-1.5"><span class="px-2 py-0.5 rounded-full bg-crimsonBrand/15 text-crimsonBrand text-[11px] font-bold tabular-nums">${esc(c.track)}</span><span class="px-2 py-0.5 rounded-full bg-sand dark:bg-[#152B27] text-[11px] font-semibold">${upName(c.upazila)}</span><span class="px-2 py-0.5 rounded-full bg-goldBrand/15 text-copper dark:text-goldLight text-[11px] font-semibold">${esc(c.cat)}</span></div>
+                  <div class="font-bold text-sm">${esc(c.titleBn)}</div>
+                  <div class="text-xs text-inkMuted mt-1">${esc(c.location)} · ${esc(c.detailsBn)}</div>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                  <button onclick="acwAction('${esc(c.id)}','approve')" class="px-3 py-1.5 rounded-xl bg-emeraldBrand text-white text-xs font-bold">${t('অনুমোদন','Approve')}</button>
+                  <button onclick="acwAction('${esc(c.id)}','acc')" class="px-3 py-1.5 rounded-xl bg-goldBrand text-tealDark text-xs font-bold">${t('দুদক ১০৬','ACC 106')}</button>
+                  <button onclick="acwAction('${esc(c.id)}','delete')" class="px-3 py-1.5 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold text-crimsonBrand">${t('মুছুন','Reject')}</button>
+                </div>
+              </div>
+            `).join('')}
+          </section>` : ''}
+
+          ${pNews.length ? `<section class="space-y-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-copper dark:text-goldLight">${t('অপেক্ষমাণ সংবাদ খসড়া','Pending News Drafts')} (${pNews.length})</h2>
+            ${pNews.map(n => `
+              <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-4 flex flex-wrap items-start justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-sm">${esc(t(n.titleBn, n.titleEn))}</div>
+                  <div class="text-xs text-inkMuted mt-1">${esc(t(n.summaryBn, n.summaryEn))}</div>
+                  <div class="text-[11px] text-inkMuted mt-1.5">${t('সূত্র:','Source:')} <strong>${esc(n.sourceName)}</strong> · ${esc(n.date)}</div>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                  <button onclick="newsAction('${esc(n.id)}','approve')" class="px-3 py-1.5 rounded-xl bg-emeraldBrand text-white text-xs font-bold">${t('প্রকাশ করুন','Publish')}</button>
+                  <button onclick="newsAction('${esc(n.id)}','delete')" class="px-3 py-1.5 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold text-crimsonBrand">${t('বাতিল','Delete')}</button>
+                </div>
+              </div>
+            `).join('')}
+          </section>` : ''}
+
+          ${pDev.length ? `<section class="space-y-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">${t('অযাচাইকৃত উন্নয়ন প্রকল্প','Unverified Development Works')} (${pDev.length})</h2>
+            ${pDev.map(d => `
+              <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-4 flex flex-wrap items-start justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-sm">${esc(d.bn)}</div>
+                  <div class="text-xs text-inkMuted mt-1">${upName(d.upazila)} · ${esc(d.agency)} · ${d.progress}%</div>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                  <button onclick="devAction('${esc(d.id)}','verify')" class="px-3 py-1.5 rounded-xl bg-emeraldBrand text-white text-xs font-bold">${t('যাচাই ও প্রকাশ','Verify')}</button>
+                  <button onclick="devAction('${esc(d.id)}','delete')" class="px-3 py-1.5 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold text-crimsonBrand">${t('মুছুন','Delete')}</button>
+                </div>
+              </div>
+            `).join('')}
+          </section>` : ''}
+
+          ${pSubs.length ? `<section class="space-y-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-emeraldBrand">${t('কমিউনিটি অবদান ও ছবি','Community Submissions')} (${pSubs.length})</h2>
+            ${pSubs.map(s => `
+              <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-4 flex flex-wrap items-start justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0 flex-1">
+                  ${safeUrl(s.photo) ? `<img src="${esc(safeUrl(s.photo))}" alt="" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-black/10" onerror="this.remove()" />` : ''}
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm">${esc(s.title)} <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sand dark:bg-[#152B27] ml-1">${esc(s.type)}</span></div>
+                    <div class="text-xs text-inkMuted mt-1">${esc(s.details)}</div>
+                    <div class="text-[11px] text-inkMuted mt-1">${t('জমাদাতা:','By:')} ${esc(s.credit)} · ${upName(s.upazila)}</div>
+                  </div>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                  <button onclick="submissionAction('${esc(s.id)}','approve')" class="px-3 py-1.5 rounded-xl bg-emeraldBrand text-white text-xs font-bold">${t('অনুমোদন','Approve')}</button>
+                  <button onclick="submissionAction('${esc(s.id)}','reject')" class="px-3 py-1.5 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold text-crimsonBrand">${t('বাতিল','Reject')}</button>
+                </div>
+              </div>
+            `).join('')}
+          </section>` : ''}
+
+          ${pReps.length ? `<section class="space-y-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-inkMuted">${t('তথ্য সংশোধনী রিপোর্ট','Correction Reports')} (${pReps.length})</h2>
+            ${pReps.map(r => `
+              <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-4 flex flex-wrap items-start justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-sm">${esc(r.target)}</div>
+                  <div class="text-xs text-inkMuted mt-1">${esc(r.reason)}</div>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                  <button onclick="reportAction('${esc(r.id)}','resolve')" class="px-3 py-1.5 rounded-xl bg-emeraldBrand text-white text-xs font-bold">${t('সমাধান চিহ্নিত','Mark Resolved')}</button>
+                  <button onclick="reportAction('${esc(r.id)}','delete')" class="px-3 py-1.5 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold text-crimsonBrand">${t('মুছুন','Delete')}</button>
+                </div>
+              </div>
+            `).join('')}
+          </section>` : ''}
+
+          ${pRevs.length ? `<section class="space-y-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-inkMuted">${t('দর্শনার্থীদের মতামত','Visitor Reviews')} (${pRevs.length})</h2>
+            ${pRevs.map(r => `
+              <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-4 flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div class="font-bold text-sm">${esc(r.author)} · <span class="text-goldBrand">${'★'.repeat(r.rating || 5)}</span></div>
+                  <div class="text-xs text-inkMuted mt-1">${esc(r.comment)} (${esc(r.placeId)})</div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="reviewAction('${esc(r.placeId)}','${esc(r.id)}','approve')" class="px-3 py-1.5 rounded-xl bg-emeraldBrand text-white text-xs font-bold">${t('অনুমোদন','Approve')}</button>
+                  <button onclick="reviewAction('${esc(r.placeId)}','${esc(r.id)}','delete')" class="px-3 py-1.5 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold text-crimsonBrand">${t('মুছুন','Delete')}</button>
+                </div>
+              </div>
+            `).join('')}
+          </section>` : ''}
+        </div>`}
+      `;
+    }
+
+    function submissionAction(id, act) {
+      const s = state.data.submissions.find(x => x.id === id);
+      if (!s) return;
+      if (act === 'approve') {
+        s.status = 'approved';
+        if (s.type === 'business') {
+          state.data.businesses.unshift({ id:'b-'+Date.now(), bn:s.title, en:s.title, cat:'shopping', upazila:s.upazila, address:s.details, hours:'যাচাইকৃত', services:s.details, phone:'', verified:true, source:`Citizen (${s.credit})`, lastVerified:new Date().toISOString().slice(0,10), photo:s.photo || '' });
+        } else if (s.type === 'event') {
+          state.data.events.unshift({ id:'ev-'+Date.now(), upazila:s.upazila, dateBn:s.date, dateEn:s.date, titleBn:s.title, titleEn:s.title, placeBn:upName(s.upazila), placeEn:upName(s.upazila), descBn:s.details, descEn:s.details });
+        }
+        audit(`Approved submission: ${s.title}`);
+        showToast(t('অবদান অনুমোদিত হয়েছে', 'Submission approved'));
+      } else {
+        state.data.submissions = state.data.submissions.filter(x => x.id !== id);
+        audit(`Rejected submission: ${s.title}`);
+        showToast(t('অবদান বাতিল হয়েছে', 'Submission removed'));
+      }
+      persistStore(); renderSidebar(); renderQueue();
+    }
+
+    function reportAction(id, act) {
+      const r = state.data.reports.find(x => x.id === id);
+      if (!r) return;
+      if (act === 'resolve') { r.status = 'resolved'; audit(`Resolved report: ${r.target}`); }
+      else { state.data.reports = state.data.reports.filter(x => x.id !== id); audit(`Deleted report: ${r.target}`); }
+      persistStore(); renderSidebar(); renderQueue();
+      showToast(t('হালনাগাদ সম্পন্ন', 'Updated'));
+    }
+
+    function reviewAction(pid, rid, act) {
+      const list = state.data.reviews[pid] || [];
+      if (act === 'approve') {
+        const rv = list.find(x => x.id === rid);
+        if (rv) rv.approved = true;
+        audit(`Approved review on ${pid}`);
+      } else {
+        state.data.reviews[pid] = list.filter(x => x.id !== rid);
+        audit(`Deleted review on ${pid}`);
+      }
+      persistStore(); renderSidebar(); renderQueue();
+      showToast(t('মতামত আপডেট হয়েছে', 'Review updated'));
+    }
+
+    /* =====================================================================
+       3. ANTI-CORRUPTION WATCH (ACW)
+       ===================================================================== */
+    function renderAcw() {
+      const list = state.data.corruptionReports.filter(c => state.acwFilterUp === 'all' || c.upazila === state.acwFilterUp);
+      document.getElementById('workspace').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex flex-wrap gap-2">
+            ${['all','sadar','lohagara','kalia'].map(u => `
+              <button onclick="state.acwFilterUp='${u}';renderAcw();" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${state.acwFilterUp===u ? 'bg-crimsonBrand text-white border-crimsonBrand' : 'bg-white dark:bg-[#10221F] border-black/15 dark:border-white/15'}">${upName(u)}</button>
+            `).join('')}
+          </div>
+          <button onclick="openAcwModal()" class="px-4 py-2 rounded-full bg-crimsonBrand text-white text-xs font-bold hover:opacity-90">+ ${t('নতুন রিপোর্ট এন্ট্রি','New Report')}</button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          ${list.map(c => `
+            <article class="bg-white dark:bg-[#10221F] rounded-2xl border ${c.approved ? 'border-black/10 dark:border-white/10' : 'border-crimsonBrand/40'} p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                ${safeUrl(c.photo) ? `<img src="${esc(safeUrl(c.photo))}" alt="" class="w-full h-36 object-cover rounded-xl mb-3 border border-black/10" onerror="this.remove()" />` : ''}
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-crimsonBrand/15 text-crimsonBrand text-[11px] font-bold tabular-nums">${esc(c.track)} · ${upName(c.upazila)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${c.approved ? 'bg-emeraldBrand/15 text-emeraldBrand' : 'bg-goldBrand/15 text-copper dark:text-goldLight'}">${c.approved ? t('প্রকাশিত','Public') : t('অপেক্ষমাণ','Pending')}</span>
+                </div>
+                <div class="text-xs font-bold text-copper dark:text-goldLight mt-2.5">${esc(c.cat)}</div>
+                <h3 class="font-bold text-sm mt-1 leading-snug">${esc(c.titleBn)}</h3>
+                <p class="text-xs text-inkMuted dark:text-[#9DB1AA] mt-1">${esc(c.location)} · ${esc(c.date)}</p>
+                <p class="text-xs mt-2 leading-relaxed">${esc(c.detailsBn)}</p>
+                <div class="text-[11px] text-inkMuted mt-2 tabular-nums">👍 ${t('নাগরিক সমর্থন:','Corroborations:')} <strong>${c.confirms || 0}</strong> · ${t('অবস্থা:','Status:')} <strong>${esc(c.status)}</strong></div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-3 border-t border-black/10 dark:border-white/10">
+                ${!c.approved ? `<button onclick="acwAction('${esc(c.id)}','approve')" class="px-3 py-1.5 rounded-lg bg-emeraldBrand text-white text-xs font-bold">${t('অনুমোদন','Approve')}</button>` : `<button onclick="acwAction('${esc(c.id)}','hide')" class="px-3 py-1.5 rounded-lg bg-sand dark:bg-[#152B27] text-xs font-semibold">${t('লুকান','Unpublish')}</button>`}
+                <select onchange="acwSetStatus('${esc(c.id)}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 text-xs font-semibold">
+                  ${['পর্যালোচনাধীন','তদন্তাধীন','দুদক ১০৬-এ প্রেরিত','দুদক ১০৬ নির্দেশিত','সমাধান হয়েছে'].map(st => `<option ${c.status===st?'selected':''}>${st}</option>`).join('')}
+                </select>
+                ${can('deleteRecords') ? `<button onclick="confirmDelete(this, ()=>acwAction('${esc(c.id)}','delete'))" class="px-3 py-1.5 rounded-lg bg-crimsonBrand/10 text-crimsonBrand text-xs font-bold ml-auto">${t('মুছুন','Delete')}</button>` : ''}
+              </div>
+            </article>
+          `).join('') || `<div class="md:col-span-2 bg-white dark:bg-[#10221F] rounded-2xl p-10 text-center text-sm text-inkMuted">${t('কোনো রিপোর্ট নেই।','No reports found.')}</div>`}
+        </div>
+      `;
+    }
+
+    function acwAction(id, act) {
+      const c = state.data.corruptionReports.find(x => x.id === id);
+      if (!c) return;
+      if (act === 'approve') { c.approved = true; if (c.status === 'পর্যালোচনাধীন') c.status = 'তদন্তাধীন'; audit(`Approved ACW report ${c.track}`); showToast(t('রিপোর্ট প্রকাশিত হয়েছে','Report published')); }
+      else if (act === 'hide') { c.approved = false; audit(`Unpublished ACW report ${c.track}`); showToast(t('রিপোর্ট গোপন করা হয়েছে','Report hidden')); }
+      else if (act === 'acc') { c.approved = true; c.status = 'দুদক ১০৬-এ প্রেরিত'; audit(`Escalated ${c.track} to ACC 106`); showToast(t('দুদক ১০৬-এ চিহ্নিত','Escalated to ACC 106')); }
+      else if (act === 'delete') { state.data.corruptionReports = state.data.corruptionReports.filter(x => x.id !== id); audit(`Deleted ACW report ${c.track}`); showToast(t('রিপোর্ট মুছে ফেলা হয়েছে','Report deleted')); }
+      persistStore(); renderSidebar();
+      if (state.tab === 'queue') renderQueue(); else renderAcw();
+    }
+
+    function acwSetStatus(id, st) {
+      const c = state.data.corruptionReports.find(x => x.id === id);
+      if (!c) return;
+      c.status = st;
+      audit(`Updated ACW ${c.track} status → ${st}`);
+      showToast(t('অবস্থা হালনাগাদ হয়েছে', 'Status updated'));
+      renderAcw();
+    }
+
+    function openAcwModal() {
+      openModal(t('নতুন দুর্নীতি/অনিয়ম এন্ট্রি', 'Add Anti-Corruption Report'), `
+        <form onsubmit="saveNewAcw(event)" class="space-y-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="text-xs font-semibold text-inkMuted">উপজেলা</label><select name="upazila" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"><option value="sadar">নড়াইল সদর</option><option value="lohagara">লোহাগড়া</option><option value="kalia">কালিয়া ও নড়াগাতি</option><option value="all">সকল নড়াইল</option></select></div>
+            <div><label class="text-xs font-semibold text-inkMuted">বিভাগ</label><select name="cat" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"><option>রাস্তা/সেতু কাজের মান</option><option>সরকারি সেবায় অবৈধ অর্থ</option><option>হাসপাতাল/ভাতা/ত্রাণ অনিয়ম</option><option>অন্যান্য অনিয়ম</option></select></div>
+          </div>
+          <div><label class="text-xs font-semibold text-inkMuted">শিরোনাম</label><input name="title" required class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          <div><label class="text-xs font-semibold text-inkMuted">স্থান / দপ্তর</label><input name="location" required class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          <div><label class="text-xs font-semibold text-inkMuted">বিস্তারিত বিবরণ</label><textarea name="details" rows="3" required class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"></textarea></div>
+          <label class="flex items-center gap-2 text-xs"><input type="checkbox" name="approved" checked /> <span>সরাসরি পাবলিক ওয়েবসাইটে প্রকাশ করুন</span></label>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-crimsonBrand text-white font-bold text-sm">সংরক্ষণ করুন</button>
+        </form>
+      `);
+    }
+
+    function saveNewAcw(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const track = 'ACW-' + Math.floor(1000 + Math.random() * 9000);
+      const title = fd.get('title').trim();
+      state.data.corruptionReports.unshift({
+        id: 'acw-' + Date.now(), track, upazila: fd.get('upazila'), cat: fd.get('cat'),
+        titleBn: title, titleEn: title, location: fd.get('location').trim(),
+        detailsBn: fd.get('details').trim(), detailsEn: fd.get('details').trim(),
+        date: new Date().toISOString().slice(0, 10), status: 'তদন্তাধীন',
+        approved: !!fd.get('approved'), confirms: 1, photo: '', anonymous: true
+      });
+      audit(`Added ACW report ${track}: ${title}`);
+      closeModal(); renderSidebar(); renderAcw();
+      showToast(t(`রিপোর্ট যুক্ত হয়েছে (${track})`, `Report saved (${track})`));
+    }
+
+    /* =====================================================================
+       4. DEVELOPMENT WORKS TRACKER
+       ===================================================================== */
+    function renderDev() {
+      const list = state.data.devProjects.filter(d => {
+        if (state.watchFilterUp !== 'all' && d.upazila !== state.watchFilterUp) return false;
+        if (state.watchFilterStatus !== 'all' && d.status !== state.watchFilterStatus) return false;
+        return true;
+      });
+
+      document.getElementById('workspace').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex flex-wrap gap-2">
+            ${['all','sadar','lohagara','kalia'].map(u => `<button onclick="state.watchFilterUp='${u}';renderDev();" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.watchFilterUp===u?'bg-tealBrand text-parchment border-tealBrand dark:bg-goldBrand dark:text-tealDark dark:border-goldBrand':'bg-white dark:bg-[#10221F] border-black/15 dark:border-white/15'}">${upName(u)}</button>`).join('')}
+            <select onchange="state.watchFilterStatus=this.value;renderDev();" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#10221F] border border-black/15 dark:border-white/15">
+              <option value="all" ${state.watchFilterStatus==='all'?'selected':''}>${t('সব অবস্থা','All Status')}</option>
+              <option value="ongoing" ${state.watchFilterStatus==='ongoing'?'selected':''}>${t('চলমান','Ongoing')}</option>
+              <option value="completed" ${state.watchFilterStatus==='completed'?'selected':''}>${t('সম্পন্ন','Completed')}</option>
+              <option value="planned" ${state.watchFilterStatus==='planned'?'selected':''}>${t('পরিকল্পিত','Planned')}</option>
+            </select>
+          </div>
+          <button onclick="openDevModal()" class="px-4 py-2 rounded-full bg-tealBrand text-parchment dark:bg-goldBrand dark:text-tealDark text-xs font-bold">+ ${t('নতুন উন্নয়ন প্রকল্প','Add Project')}</button>
+        </div>
+
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+          ${list.map(d => `
+            <article class="bg-white dark:bg-[#10221F] rounded-2xl border ${d.verified===false?'border-goldBrand':'border-black/10 dark:border-white/10'} p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                ${safeUrl(d.photo) ? `<img src="${esc(safeUrl(d.photo))}" alt="" class="w-full h-32 object-cover rounded-xl mb-3" onerror="this.remove()" />` : ''}
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-sand dark:bg-[#152B27] text-[11px] font-bold">${upName(d.upazila)}</span>
+                  <div class="flex items-center gap-1.5">
+                    ${d.verified===false ? `<span class="px-2 py-0.5 rounded-full bg-goldBrand/20 text-copper dark:text-goldLight text-[10px] font-bold">${t('অযাচাইকৃত','Pending')}</span>` : ''}
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${d.status==='completed'?'bg-emeraldBrand/15 text-emeraldBrand':(d.status==='planned'?'bg-blue-500/15 text-blue-600 dark:text-blue-400':'bg-goldBrand/15 text-copper dark:text-goldLight')}">${d.status==='completed'?t('সম্পন্ন','Done'):(d.status==='planned'?t('পরিকল্পিত','Planned'):t('চলমান','Ongoing'))}</span>
+                  </div>
+                </div>
+                <h3 class="font-bold text-sm mt-2.5 leading-snug">${esc(d.bn)}</h3>
+                <div class="text-xs text-inkMuted mt-1">${esc(d.locationBn)} · <strong>${esc(d.agency)}</strong></div>
+                <p class="text-xs text-inkMuted mt-2">${esc(d.descBn)}</p>
+
+                <!-- Live Progress Slider -->
+                <div class="mt-3 pt-3 border-t border-black/5 dark:border-white/10">
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>${t('অগ্রগতি','Progress')}</span>
+                    <span id="progLbl-${esc(d.id)}" class="tabular-nums text-emeraldBrand">${Number(d.progress)||0}%</span>
+                  </div>
+                  <input type="range" min="0" max="100" value="${Number(d.progress)||0}"
+                         oninput="document.getElementById('progLbl-${esc(d.id)}').textContent=this.value+'%'"
+                         onchange="updateDevProgress('${esc(d.id)}', this.value)"
+                         class="w-full accent-emeraldBrand cursor-pointer" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                ${d.verified===false ? `<button onclick="devAction('${esc(d.id)}','verify')" class="px-3 py-1.5 rounded-lg bg-emeraldBrand text-white text-xs font-bold">${t('যাচাই করুন','Verify')}</button>` : ''}
+                <button onclick="openDevModal('${esc(d.id)}')" class="px-3 py-1.5 rounded-lg bg-sand dark:bg-[#152B27] text-xs font-semibold">${t('সম্পাদনা','Edit')}</button>
+                ${can('deleteRecords') ? `<button onclick="confirmDelete(this, ()=>devAction('${esc(d.id)}','delete'))" class="px-3 py-1.5 rounded-lg bg-crimsonBrand/10 text-crimsonBrand text-xs font-bold ml-auto">${t('মুছুন','Delete')}</button>` : ''}
+              </div>
+            </article>
+          `).join('') || `<div class="md:col-span-3 bg-white dark:bg-[#10221F] rounded-2xl p-10 text-center text-sm text-inkMuted">${t('কোনো প্রকল্প পাওয়া যায়নি।','No projects match your filter.')}</div>`}
+        </div>
+      `;
+    }
+
+    function updateDevProgress(id, val) {
+      const d = state.data.devProjects.find(x => x.id === id);
+      if (!d) return;
+      d.progress = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      d.status = d.progress === 100 ? 'completed' : (d.progress === 0 ? 'planned' : 'ongoing');
+      d.lastUpdated = new Date().toISOString().slice(0, 10);
+      audit(`Updated dev project "${d.bn}" → ${d.progress}%`);
+      showToast(`${t('অগ্রগতি সংরক্ষিত:','Progress saved:')} ${d.progress}%`);
+      renderDev();
+    }
+
+    function devAction(id, act) {
+      const d = state.data.devProjects.find(x => x.id === id);
+      if (!d) return;
+      if (act === 'verify') { d.verified = true; audit(`Verified dev project: ${d.bn}`); showToast(t('প্রকল্প যাচাই হয়েছে','Project verified')); }
+      else if (act === 'delete') { state.data.devProjects = state.data.devProjects.filter(x => x.id !== id); audit(`Deleted dev project: ${d.bn}`); showToast(t('প্রকল্প মুছে ফেলা হয়েছে','Project deleted')); }
+      persistStore(); renderSidebar();
+      if (state.tab === 'queue') renderQueue(); else renderDev();
+    }
+
+    function openDevModal(id = '') {
+      const ex = id ? state.data.devProjects.find(x => x.id === id) : null;
+      openModal(ex ? t('উন্নয়ন প্রকল্প সম্পাদনা', 'Edit Development Project') : t('নতুন উন্নয়ন প্রকল্প যুক্ত', 'Add Development Project'), `
+        <form onsubmit="saveDevModal(event, '${esc(id)}')" class="space-y-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="text-xs font-semibold text-inkMuted">উপজেলা</label><select name="upazila" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15">
+              <option value="sadar" ${ex?.upazila==='sadar'?'selected':''}>নড়াইল সদর</option>
+              <option value="lohagara" ${ex?.upazila==='lohagara'?'selected':''}>লোহাগড়া</option>
+              <option value="kalia" ${ex?.upazila==='kalia'?'selected':''}>কালিয়া ও নড়াগাতি</option>
+              <option value="all" ${ex?.upazila==='all'?'selected':''}>সকল নড়াইল</option>
+            </select></div>
+            <div><label class="text-xs font-semibold text-inkMuted">অবস্থা</label><select name="status" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15">
+              <option value="ongoing" ${ex?.status==='ongoing'?'selected':''}>চলমান</option>
+              <option value="completed" ${ex?.status==='completed'?'selected':''}>সম্পন্ন</option>
+              <option value="planned" ${ex?.status==='planned'?'selected':''}>পরিকল্পিত</option>
+            </select></div>
+          </div>
+          <div><label class="text-xs font-semibold text-inkMuted">প্রকল্পের নাম (বাংলা)</label><input name="bn" required value="${esc(ex?.bn||'')}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="text-xs font-semibold text-inkMuted">স্থান</label><input name="locationBn" required value="${esc(ex?.locationBn||'')}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+            <div><label class="text-xs font-semibold text-inkMuted">সংস্থা (RHD / LGED / BWDB)</label><input name="agency" required value="${esc(ex?.agency||'')}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="text-xs font-semibold text-inkMuted">অগ্রগতি (%)</label><input name="progress" type="number" min="0" max="100" value="${ex?.progress ?? 40}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm tabular-nums bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+            <div><label class="text-xs font-semibold text-inkMuted">সময়কাল</label><input name="timeline" value="${esc(ex?.timeline||'চলমান')}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          </div>
+          <div><label class="text-xs font-semibold text-inkMuted">বিবরণ</label><textarea name="descBn" rows="3" required class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15">${esc(ex?.descBn||'')}</textarea></div>
+          <div><label class="text-xs font-semibold text-inkMuted">সাইট ছবি আপলোড (ঐচ্ছিক)</label><input name="photoFile" type="file" accept="image/*" class="mt-1 w-full text-xs" /></div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark font-bold text-sm">সংরক্ষণ করুন</button>
+        </form>
+      `);
+    }
+
+    async function saveDevModal(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      let photo = id ? (state.data.devProjects.find(x => x.id === id)?.photo || '') : '';
+      const f = fd.get('photoFile');
+      if (f && f.size > 0) {
+        try { photo = await compressImage(f); } catch {}
+      }
+      const bn = fd.get('bn').trim();
+      const prog = Math.max(0, Math.min(100, parseInt(fd.get('progress'), 10) || 0));
+      const payload = {
+        id: id || ('dev-' + Date.now()),
+        upazila: fd.get('upazila'),
+        status: prog === 100 ? 'completed' : fd.get('status'),
+        progress: prog,
+        bn, en: bn,
+        locationBn: fd.get('locationBn').trim(), locationEn: fd.get('locationBn').trim(),
+        agency: fd.get('agency').trim(),
+        timeline: fd.get('timeline').trim() || 'চলমান',
+        lat: 23.16, lng: 89.56,
+        descBn: fd.get('descBn').trim(), descEn: fd.get('descBn').trim(),
+        source: 'Admin Verified', verified: true,
+        lastUpdated: new Date().toISOString().slice(0, 10),
+        photo
+      };
+      if (id) {
+        const idx = state.data.devProjects.findIndex(x => x.id === id);
+        if (idx >= 0) state.data.devProjects[idx] = { ...state.data.devProjects[idx], ...payload };
+        audit(`Edited dev project: ${bn}`);
+      } else {
+        state.data.devProjects.unshift(payload);
+        audit(`Added dev project: ${bn}`);
+      }
+      closeModal(); renderSidebar(); renderDev();
+      showToast(t('উন্নয়ন প্রকল্প সংরক্ষিত হয়েছে', 'Project saved'));
+    }
+
+    /* =====================================================================
+       5. NEWS & PUBLIC NOTICES
+       ===================================================================== */
+    function renderNews() {
+      document.getElementById('workspace').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p class="text-sm text-inkMuted dark:text-[#9DB1AA]">${t('অনুমোদিত সংবাদগুলোই কেবল মূল সাইটে প্রদর্শিত হয়।', 'Only approved notices appear on the public portal.')}</p>
+          <button onclick="openNewsModal()" class="px-4 py-2 rounded-full bg-tealBrand text-parchment dark:bg-goldBrand dark:text-tealDark text-xs font-bold">+ ${t('নতুন সংবাদ / নোটিশ','Create News')}</button>
+        </div>
+
+        <div class="space-y-3">
+          ${state.data.news.map(n => `
+            <article class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-4 sm:p-5 shadow-sm flex flex-wrap items-start justify-between gap-4">
+              <div class="flex items-start gap-3 min-w-0 flex-1">
+                ${safeUrl(n.photo) ? `<img src="${esc(safeUrl(n.photo))}" alt="" class="w-20 h-16 rounded-xl object-cover shrink-0 hidden sm:block" onerror="this.remove()" />` : ''}
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${n.status==='approved'?'bg-emeraldBrand/15 text-emeraldBrand':'bg-goldBrand/15 text-copper dark:text-goldLight'}">${n.status==='approved'?t('প্রকাশিত','Approved'):t('খসড়া','Pending')}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-sand dark:bg-[#152B27] text-[11px] font-semibold">${esc(n.cat)}</span>
+                    <span class="text-[11px] text-inkMuted tabular-nums">${esc(n.date)}</span>
+                  </div>
+                  <h3 class="font-bold text-sm leading-snug">${esc(t(n.titleBn, n.titleEn))}</h3>
+                  <p class="text-xs text-inkMuted dark:text-[#9DB1AA] mt-1">${esc(t(n.summaryBn, n.summaryEn))}</p>
+                  <div class="text-[11px] text-inkMuted mt-1.5">${t('উৎস:','Source:')} <strong>${esc(n.sourceName)}</strong></div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 shrink-0">
+                ${n.status !== 'approved' && can('approveContent') ? `<button onclick="newsAction('${esc(n.id)}','approve')" class="px-3 py-1.5 rounded-lg bg-emeraldBrand text-white text-xs font-bold">${t('প্রকাশ করুন','Publish')}</button>` : ''}
+                ${n.status === 'approved' && can('approveContent') ? `<button onclick="newsAction('${esc(n.id)}','unpublish')" class="px-3 py-1.5 rounded-lg bg-sand dark:bg-[#152B27] text-xs font-semibold">${t('খসড়ায় নিন','Unpublish')}</button>` : ''}
+                <button onclick="openNewsModal('${esc(n.id)}')" class="px-3 py-1.5 rounded-lg bg-sand dark:bg-[#152B27] text-xs font-semibold">${t('সম্পাদনা','Edit')}</button>
+                ${can('deleteRecords') ? `<button onclick="confirmDelete(this, ()=>newsAction('${esc(n.id)}','delete'))" class="px-3 py-1.5 rounded-lg bg-crimsonBrand/10 text-crimsonBrand text-xs font-bold">${t('মুছুন','Delete')}</button>` : ''}
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function newsAction(id, act) {
+      const n = state.data.news.find(x => x.id === id);
+      if (!n) return;
+      if (act === 'approve') { n.status = 'approved'; n.approvedBy = state.session?.role || 'Admin'; audit(`Published news: ${n.titleBn}`); showToast(t('সংবাদ প্রকাশিত হয়েছে','News published')); }
+      else if (act === 'unpublish') { n.status = 'pending'; audit(`Unpublished news: ${n.titleBn}`); showToast(t('সংবাদ খসড়ায় নেওয়া হয়েছে','Moved to drafts')); }
+      else if (act === 'delete') { state.data.news = state.data.news.filter(x => x.id !== id); audit(`Deleted news: ${n.titleBn}`); showToast(t('সংবাদ মুছে ফেলা হয়েছে','News deleted')); }
+      persistStore(); renderSidebar();
+      if (state.tab === 'queue') renderQueue(); else renderNews();
+    }
+
+    function openNewsModal(id = '') {
+      const ex = id ? state.data.news.find(x => x.id === id) : null;
+      openModal(ex ? t('সংবাদ সম্পাদনা', 'Edit News Notice') : t('নতুন সংবাদ / নোটিশ তৈরি', 'Create News Notice'), `
+        <form onsubmit="saveNewsModal(event, '${esc(id)}')" class="space-y-3">
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div><label class="text-xs font-semibold text-inkMuted">বিভাগ</label><select name="cat" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15">
+              ${['govt','culture','education','emergency'].map(c => `<option value="${c}" ${ex?.cat===c?'selected':''}>${c}</option>`).join('')}
+            </select></div>
+            <div><label class="text-xs font-semibold text-inkMuted">উপজেলা</label><select name="upazila" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15">
+              <option value="all" ${ex?.upazila==='all'?'selected':''}>সকল নড়াইল</option><option value="sadar" ${ex?.upazila==='sadar'?'selected':''}>সদর</option><option value="lohagara" ${ex?.upazila==='lohagara'?'selected':''}>লোহাগড়া</option><option value="kalia" ${ex?.upazila==='kalia'?'selected':''}>কালিয়া</option>
+            </select></div>
+            <div><label class="text-xs font-semibold text-inkMuted">তারিখ</label><input name="date" type="date" value="${esc(ex?.date || new Date().toISOString().slice(0,10))}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          </div>
+          <div><label class="text-xs font-semibold text-inkMuted">শিরোনাম (বাংলা)</label><input name="titleBn" required value="${esc(ex?.titleBn||'')}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          <div><label class="text-xs font-semibold text-inkMuted">শিরোনাম (ইংরেজি)</label><input name="titleEn" value="${esc(ex?.titleEn||'')}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          <div><label class="text-xs font-semibold text-inkMuted">সংক্ষিপ্ত বিবরণ (বাংলা)</label><textarea name="summaryBn" rows="3" required class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15">${esc(ex?.summaryBn||'')}</textarea></div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="text-xs font-semibold text-inkMuted">তথ্যসূত্রের নাম</label><input name="sourceName" required value="${esc(ex?.sourceName||'Narail District Portal')}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+            <div><label class="text-xs font-semibold text-inkMuted">উৎস লিংক (URL)</label><input name="sourceUrl" value="${esc(ex?.sourceUrl||'')}" placeholder="https://..." class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          </div>
+          <div><label class="text-xs font-semibold text-inkMuted">কভার ছবি আপলোড (ঐচ্ছিক)</label><input name="photoFile" type="file" accept="image/*" class="mt-1 w-full text-xs" /></div>
+          <label class="flex items-center gap-2 text-xs"><input type="checkbox" name="approveNow" ${(!ex || ex.status==='approved') && can('approveContent') ? 'checked' : ''} ${!can('approveContent')?'disabled':''} /> <span>সরাসরি প্রকাশ করুন (Approved)</span></label>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark font-bold text-sm">সংরক্ষণ করুন</button>
+        </form>
+      `);
+    }
+
+    async function saveNewsModal(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      let photo = id ? (state.data.news.find(x => x.id === id)?.photo || '') : '';
+      const f = fd.get('photoFile');
+      if (f && f.size > 0) { try { photo = await compressImage(f); } catch {} }
+      const titleBn = fd.get('titleBn').trim();
+      const item = {
+        id: id || ('n-' + Date.now()),
+        cat: fd.get('cat'), upazila: fd.get('upazila'),
+        date: fd.get('date') || new Date().toISOString().slice(0, 10),
+        titleBn, titleEn: fd.get('titleEn').trim() || titleBn,
+        summaryBn: fd.get('summaryBn').trim(), summaryEn: fd.get('summaryBn').trim(),
+        sourceName: fd.get('sourceName').trim(), sourceUrl: safeUrl(fd.get('sourceUrl')),
+        status: (fd.get('approveNow') && can('approveContent')) ? 'approved' : 'pending',
+        approvedBy: fd.get('approveNow') ? (state.session?.role || '') : '',
+        photo
+      };
+      if (id) {
+        const i = state.data.news.findIndex(x => x.id === id);
+        if (i >= 0) state.data.news[i] = { ...state.data.news[i], ...item };
+        audit(`Edited news: ${titleBn}`);
+      } else {
+        state.data.news.unshift(item);
+        audit(`Created news (${item.status}): ${titleBn}`);
+      }
+      closeModal(); renderSidebar(); renderNews();
+      showToast(t('সংবাদ সংরক্ষিত হয়েছে', 'News saved'));
+    }
+
+    /* =====================================================================
+       6. EVENTS CALENDAR
+       ===================================================================== */
+    function renderEvents() {
+      document.getElementById('workspace').innerHTML = `
+        <div class="flex items-center justify-between mb-5">
+          <p class="text-sm text-inkMuted dark:text-[#9DB1AA]">${t('বার্ষিক উৎসব, মেলা ও স্থানীয় অনুষ্ঠান পরিচালনা করুন।', 'Manage annual festivals and local civic events.')}</p>
+          <button onclick="openEventModal()" class="px-4 py-2 rounded-full bg-tealBrand text-parchment dark:bg-goldBrand dark:text-tealDark text-xs font-bold">+ ${t('নতুন ইভেন্ট','Add Event')}</button>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${state.data.events.map(ev => `
+            <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm flex flex-col justify-between gap-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-goldBrand/15 text-copper dark:text-goldLight text-[11px] font-bold">${esc(t(ev.dateBn, ev.dateEn))}</span>
+                <h3 class="font-bold text-base mt-2">${esc(t(ev.titleBn, ev.titleEn))}</h3>
+                <div class="text-xs text-inkMuted mt-1">${esc(t(ev.placeBn, ev.placeEn))} · ${upName(ev.upazila)}</div>
+                <p class="text-xs text-inkMuted mt-2">${esc(t(ev.descBn, ev.descEn))}</p>
+              </div>
+              <div class="flex gap-2 pt-3 border-t border-black/10 dark:border-white/10">
+                <button onclick="openEventModal('${esc(ev.id)}')" class="px-3 py-1.5 rounded-lg bg-sand dark:bg-[#152B27] text-xs font-semibold">${t('সম্পাদনা','Edit')}</button>
+                ${can('deleteRecords') ? `<button onclick="confirmDelete(this, ()=>deleteEvent('${esc(ev.id)}'))" class="px-3 py-1.5 rounded-lg bg-crimsonBrand/10 text-crimsonBrand text-xs font-bold ml-auto">${t('মুছুন','Delete')}</button>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openEventModal(id = '') {
+      const ex = id ? state.data.events.find(x => x.id === id) : null;
+      openModal(ex ? t('ইভেন্ট সম্পাদনা','Edit Event') : t('নতুন ইভেন্ট যুক্ত','Add Event'), `
+        <form onsubmit="saveEvent(event,'${esc(id)}')" class="space-y-3">
+          <div><label class="text-xs font-semibold text-inkMuted">ইভেন্টের নাম</label><input name="titleBn" required value="${esc(ex?.titleBn||'')}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="text-xs font-semibold text-inkMuted">সময় / তারিখ</label><input name="dateBn" required value="${esc(ex?.dateBn||'')}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+            <div><label class="text-xs font-semibold text-inkMuted">উপজেলা</label><select name="upazila" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"><option value="sadar" ${ex?.upazila==='sadar'?'selected':''}>নড়াইল সদর</option><option value="lohagara" ${ex?.upazila==='lohagara'?'selected':''}>লোহাগড়া</option><option value="kalia" ${ex?.upazila==='kalia'?'selected':''}>কালিয়া</option></select></div>
+          </div>
+          <div><label class="text-xs font-semibold text-inkMuted">স্থান</label><input name="placeBn" required value="${esc(ex?.placeBn||'')}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          <div><label class="text-xs font-semibold text-inkMuted">বিবরণ</label><textarea name="descBn" rows="3" required class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15">${esc(ex?.descBn||'')}</textarea></div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark font-bold text-sm">সংরক্ষণ করুন</button>
+        </form>
+      `);
+    }
+
+    function saveEvent(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const item = { id: id || ('ev-'+Date.now()), upazila: fd.get('upazila'), titleBn: fd.get('titleBn').trim(), titleEn: fd.get('titleBn').trim(), dateBn: fd.get('dateBn').trim(), dateEn: fd.get('dateBn').trim(), placeBn: fd.get('placeBn').trim(), placeEn: fd.get('placeBn').trim(), descBn: fd.get('descBn').trim(), descEn: fd.get('descBn').trim() };
+      if (id) { const i = state.data.events.findIndex(x => x.id === id); if (i >= 0) state.data.events[i] = item; audit(`Edited event: ${item.titleBn}`); }
+      else { state.data.events.unshift(item); audit(`Added event: ${item.titleBn}`); }
+      closeModal(); renderEvents(); showToast(t('ইভেন্ট সংরক্ষিত হয়েছে','Event saved'));
+    }
+
+    function deleteEvent(id) {
+      state.data.events = state.data.events.filter(x => x.id !== id);
+      audit(`Deleted event ${id}`); renderEvents(); showToast(t('ইভেন্ট মুছে ফেলা হয়েছে','Event deleted'));
+    }
+
+    /* =====================================================================
+       7. DISTRICT DIRECTORIES (GOVT, HEALTH, EDUCATION, BUSINESSES)
+       ===================================================================== */
+    function renderDirectory() {
+      const tabs = [
+        { id:'govt', bn:'সরকারি ও ইউনিয়ন', en:'Govt & Unions', cnt: state.data.reps.length },
+        { id:'health', bn:'হাসপাতাল ও স্বাস্থ্য', en:'Hospitals & Health', cnt: state.data.health.length },
+        { id:'education', bn:'স্কুল ও কলেজ', en:'Schools & Colleges', cnt: state.data.education.length },
+        { id:'business', bn:'বাজার ও কৃষি', en:'Markets & Agri', cnt: state.data.businesses.length }
+      ];
+      const q = state.dirSearch.trim().toLowerCase();
+      const keyMap = { govt:'reps', health:'health', education:'education', business:'businesses' };
+      const rows = state.data[keyMap[state.dirTab]].filter(r => {
+        if (state.dirUp !== 'all' && r.upazila !== 'all' && r.upazila !== state.dirUp) return false;
+        if (q && !JSON.stringify(r).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('workspace').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          ${tabs.map(tb => `
+            <button onclick="state.dirTab='${tb.id}';renderDirectory();" class="px-4 py-2 rounded-full text-xs font-bold border transition ${state.dirTab===tb.id?'bg-tealBrand text-parchment border-tealBrand dark:bg-goldBrand dark:text-tealDark dark:border-goldBrand':'bg-white dark:bg-[#10221F] border-black/15 dark:border-white/15'}">${t(tb.bn, tb.en)} (${tb.cnt})</button>
+          `).join('')}
+        </div>
+
+        <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-4 shadow-sm mb-4 flex flex-wrap items-center gap-3 justify-between">
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+            <input value="${esc(state.dirSearch)}" oninput="state.dirSearch=this.value;renderDirectory();" placeholder="${t('নাম, EIIN, ফোন বা ঠিকানা খুঁজুন...','Search name, EIIN, phone...')}"
+                   class="flex-1 min-w-[180px] rounded-xl px-3.5 py-2 text-xs bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" />
+            <select onchange="state.dirUp=this.value;renderDirectory();" class="rounded-xl px-3 py-2 text-xs font-semibold bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15">
+              ${['all','sadar','lohagara','kalia'].map(u => `<option value="${u}" ${state.dirUp===u?'selected':''}>${upName(u)}</option>`).join('')}
+            </select>
+          </div>
+          <button onclick="openDirModal('${state.dirTab}')" class="px-4 py-2 rounded-xl bg-tealBrand text-parchment dark:bg-goldBrand dark:text-tealDark text-xs font-bold">+ ${t('নতুন রেকর্ড যুক্ত','Add Record')}</button>
+        </div>
+
+        <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 shadow-sm overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-sand/70 dark:bg-[#152B27] text-inkMuted dark:text-[#9DB1AA]">
+              <tr>
+                <th class="px-4 py-3 font-bold">${t('প্রতিষ্ঠান / দপ্তরের নাম','Name')}</th>
+                <th class="px-4 py-3 font-bold">${t('উপজেলা','Upazila')}</th>
+                <th class="px-4 py-3 font-bold">${state.dirTab==='education'?'EIIN':(state.dirTab==='govt'?t('দায়িত্বপ্রাপ্ত ও ফোন','Official & Phone'):t('বিবরণ / সেবা','Details'))}</th>
+                <th class="px-4 py-3 font-bold text-right">${t('অ্যাকশন','Actions')}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/10 dark:divide-white/10">
+              ${rows.slice(0, 80).map(r => `
+                <tr class="hover:bg-parchment/70 dark:hover:bg-white/5 transition">
+                  <td class="px-4 py-3">
+                    <div class="font-bold">${esc(state.dirTab==='govt' ? r.unit : t(r.bn, r.en))}</div>
+                    <div class="text-[11px] text-inkMuted truncate max-w-xs">${esc(r.address || r.role || '')}</div>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-sand dark:bg-[#152B27] font-semibold">${upName(r.upazila)}</span></td>
+                  <td class="px-4 py-3">
+                    ${state.dirTab==='education' ? `<span class="tabular-nums font-bold text-copper dark:text-goldLight">${esc(r.eiin)}</span>` : (state.dirTab==='govt' ? `<div>${esc(r.name||'—')}</div><div class="tabular-nums font-bold text-emeraldBrand">${esc(r.phone||t('নম্বর নেই','No phone'))}</div>` : `<div class="max-w-xs truncate">${esc(r.services||r.hours||'—')}</div>`)}
+                  </td>
+                  <td class="px-4 py-3 text-right whitespace-nowrap">
+                    <button onclick="openDirModal('${state.dirTab}','${esc(r.id)}')" class="px-2.5 py-1 rounded-lg bg-sand dark:bg-[#152B27] font-semibold hover:bg-sandDeep mr-1">${t('সম্পাদনা','Edit')}</button>
+                    ${can('deleteRecords') ? `<button onclick="confirmDelete(this, ()=>deleteDir('${state.dirTab}','${esc(r.id)}'))" class="px-2.5 py-1 rounded-lg bg-crimsonBrand/10 text-crimsonBrand font-bold">${t('মুছুন','Delete')}</button>` : ''}
+                  </td>
+                </tr>
+              `).join('') || `<tr><td colspan="4" class="px-4 py-10 text-center text-inkMuted">${t('কোনো রেকর্ড পাওয়া যায়নি।','No matching records.')}</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openDirModal(kind, id = '') {
+      const keyMap = { govt:'reps', health:'health', education:'education', business:'businesses' };
+      const ex = id ? state.data[keyMap[kind]].find(x => x.id === id) : null;
+      openModal(ex ? t('রেকর্ড সম্পাদনা','Edit Record') : t('নতুন রেকর্ড যুক্ত','Add Directory Record'), `
+        <form onsubmit="saveDirModal(event,'${kind}','${esc(id)}')" class="space-y-3">
+          <div><label class="text-xs font-semibold text-inkMuted">${t('নাম (বাংলা)','Name (BN)')}</label><input name="nameMain" required value="${esc(kind==='govt'?(ex?.unit||''):(ex?.bn||''))}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="text-xs font-semibold text-inkMuted">উপজেলা</label><select name="upazila" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"><option value="all" ${ex?.upazila==='all'?'selected':''}>সকল নড়াইল</option><option value="sadar" ${ex?.upazila==='sadar'?'selected':''}>নড়াইল সদর</option><option value="lohagara" ${ex?.upazila==='lohagara'?'selected':''}>লোহাগড়া</option><option value="kalia" ${ex?.upazila==='kalia'?'selected':''}>কালিয়া ও নড়াগাতি</option></select></div>
+            <div><label class="text-xs font-semibold text-inkMuted">${kind==='education'?'EIIN নম্বর':'সাব-ক্যাটাগরি'}</label><input name="sub" value="${esc(kind==='education'?(ex?.eiin||''):(kind==='govt'?(ex?.cat||'admin'):(kind==='health'?(ex?.type||'govt'):(ex?.cat||'shopping'))))}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          </div>
+          <div><label class="text-xs font-semibold text-inkMuted">ঠিকানা</label><input name="address" value="${esc(ex?.address||'')}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="text-xs font-semibold text-inkMuted">${kind==='govt'?'পদবি / রোল':(kind==='education'?'প্রতিষ্ঠা সাল':'সময়সূচি')}</label><input name="meta" value="${esc(kind==='govt'?(ex?.role||''):(kind==='education'?(ex?.est||''):(ex?.hours||'')))}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+            <div><label class="text-xs font-semibold text-inkMuted">${kind==='education'?'ওয়েবসাইট':'ফোন নম্বর'}</label><input name="contact" value="${esc(kind==='education'?(ex?.website||''):(ex?.phone||''))}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          </div>
+          <div><label class="text-xs font-semibold text-inkMuted">${kind==='govt'?'কর্মকর্তার নাম':'সুবিধা ও সেবা'}</label><input name="extra" value="${esc(kind==='govt'?(ex?.name||''):(kind==='education'?(ex?.facilities||''):(ex?.services||'')))}" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" /></div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark font-bold text-sm">সংরক্ষণ করুন</button>
+        </form>
+      `);
+    }
+
+    function saveDirModal(e, kind, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const keyMap = { govt:'reps', health:'health', education:'education', business:'businesses' };
+      const arr = state.data[keyMap[kind]];
+      const nm = fd.get('nameMain').trim();
+      const base = { upazila: fd.get('upazila'), address: fd.get('address').trim(), verified: true, lastVerified: new Date().toISOString().slice(0,10), source: 'Admin Verified' };
+      let obj;
+      if (kind === 'govt') obj = { ...base, id: id||'r-'+Date.now(), unit: nm, cat: fd.get('sub')||'admin', role: fd.get('meta')||'কর্মকর্তা', name: fd.get('extra').trim(), phone: fd.get('contact').trim(), hours:'রবি–বৃহস্পতি ৯টা–৫টা' };
+      else if (kind === 'health') obj = { ...base, id: id||'h-'+Date.now(), bn: nm, en: nm, type: fd.get('sub')||'govt', hours: fd.get('meta').trim(), phone: fd.get('contact').trim(), services: fd.get('extra').trim(), photo:'' };
+      else if (kind === 'education') obj = { ...base, id: id||'e-'+Date.now(), bn: nm, en: nm, type: 'college', eiin: fd.get('sub').trim()||'—', est: fd.get('meta').trim()||'—', website: safeUrl(fd.get('contact')), facilities: fd.get('extra').trim(), photo:'' };
+      else obj = { ...base, id: id||'b-'+Date.now(), bn: nm, en: nm, cat: fd.get('sub')||'shopping', hours: fd.get('meta').trim(), phone: fd.get('contact').trim(), services: fd.get('extra').trim(), photo:'' };
+
+      if (id) { const i = arr.findIndex(x => x.id === id); if (i >= 0) arr[i] = { ...arr[i], ...obj }; audit(`Edited ${kind}: ${nm}`); }
+      else { arr.unshift(obj); audit(`Added ${kind}: ${nm}`); }
+      closeModal(); renderDirectory(); showToast(t('তালিকা সংরক্ষিত হয়েছে','Directory record saved'));
+    }
+
+    function deleteDir(kind, id) {
+      const keyMap = { govt:'reps', health:'health', education:'education', business:'businesses' };
+      state.data[keyMap[kind]] = state.data[keyMap[kind]].filter(x => x.id !== id);
+      audit(`Deleted ${kind} record ${id}`); renderDirectory(); showToast(t('মুছে ফেলা হয়েছে','Deleted'));
+    }
+
+    /* =====================================================================
+       8. CIVIC SERVICES (BLOOD, DOCTORS, OXYGEN, MARKET, FEEDERS, ISSUES)
+       ===================================================================== */
+    function renderCivic() {
+      const cTabs = [
+        ['donors', t('রক্তদাতা','Blood Donors')],
+        ['doctors', t('ডাক্তার','Doctors')],
+        ['oxygen', t('অক্সিজেন','Oxygen')],
+        ['market', t('বাজারদর','Market Rates')],
+        ['feeders', t('বিদ্যুৎ ফিডার','Feeders')],
+        ['issues', t('অভিযোগ ও টু-লেট','Issues & To-Let')]
+      ];
+      let content = '';
+      if (state.civicTab === 'donors') {
+        content = `<div class="flex justify-end mb-3"><button onclick="openDonorModal()" class="px-4 py-2 rounded-xl bg-crimsonBrand text-white text-xs font-bold">+ ${t('রক্তদাতা যুক্ত','Add Donor')}</button></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${state.data.donors.map(d => `
+          <div class="bg-white dark:bg-[#10221F] p-4 rounded-2xl border border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
+            <div><div class="font-bold text-sm">${esc(d.name)}</div><div class="text-xs text-inkMuted">${upName(d.upazila)} · ${esc(d.last||'—')}</div><div class="text-xs tabular-nums text-emeraldBrand mt-0.5">${esc(d.phone||t('নম্বর গোপন','Hidden'))}</div></div>
+            <div class="flex flex-col items-end gap-1.5"><span class="px-2.5 py-0.5 rounded-full bg-crimsonBrand/15 text-crimsonBrand text-xs font-bold">${esc(d.grp)}</span><button onclick="confirmDelete(this, ()=>delCivic('donors','${esc(d.id)}'))" class="text-[11px] font-bold text-crimsonBrand">${t('মুছুন','Delete')}</button></div>
+          </div>
+        `).join('')}</div>`;
+      } else if (state.civicTab === 'doctors') {
+        content = `<div class="flex justify-end mb-3"><button onclick="openDocModal()" class="px-4 py-2 rounded-xl bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark text-xs font-bold">+ ${t('ডাক্তার যুক্ত','Add Doctor')}</button></div>
+        <div class="space-y-2.5">${state.data.doctors.map(d => `
+          <div class="bg-white dark:bg-[#10221F] p-4 rounded-2xl border border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div><div class="font-bold text-sm">${esc(d.name)}</div><div class="text-xs text-inkMuted">${esc(d.spec)} · ${upName(d.upazila)} · ${esc(d.place)}</div></div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleDocStatus('${esc(d.id)}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${d.running?'bg-emeraldBrand text-white':'bg-sand dark:bg-[#152B27]'}">${d.running?t('চেম্বার চলছে','Open'):t('বন্ধ','Closed')}</button>
+              <button onclick="confirmDelete(this, ()=>delCivic('doctors','${esc(d.id)}'))" class="px-2.5 py-1.5 rounded-lg bg-crimsonBrand/10 text-crimsonBrand text-xs font-bold">${t('মুছুন','Delete')}</button>
+            </div>
+          </div>
+        `).join('')}</div>`;
+      } else if (state.civicTab === 'oxygen') {
+        content = `<div class="grid sm:grid-cols-3 gap-3">${state.data.oxygen.map(o => `
+          <div class="bg-white dark:bg-[#10221F] p-4 rounded-2xl border border-black/10 dark:border-white/10 flex items-center justify-between">
+            <div><div class="font-bold text-sm">${esc(o.name)}</div><div class="text-xs text-inkMuted">${upName(o.upazila)}</div></div>
+            <div class="flex items-center gap-1.5 tabular-nums">
+              <button onclick="adjOx('${esc(o.id)}',-1)" class="w-7 h-7 rounded-lg bg-sand dark:bg-[#152B27] font-bold">−</button>
+              <span class="w-8 text-center font-bold">${o.count}</span>
+              <button onclick="adjOx('${esc(o.id)}',1)" class="w-7 h-7 rounded-lg bg-tealBrand text-parchment font-bold">+</button>
+            </div>
+          </div>
+        `).join('')}</div>`;
+      } else if (state.civicTab === 'market') {
+        content = `<form onsubmit="saveMarketRates(event)" class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead><tr class="text-inkMuted border-b border-black/10 dark:border-white/10"><th class="pb-2">${t('পণ্যের নাম','Item')}</th><th class="pb-2">${t('সদর (৳)','Sadar')}</th><th class="pb-2">${t('লোহাগড়া (৳)','Lohagara')}</th><th class="pb-2">${t('কালিয়া (৳)','Kalia')}</th></tr></thead>
+            <tbody class="divide-y divide-black/10 dark:divide-white/10">
+              ${state.data.market.map((m,i) => `<tr><td class="py-2.5 font-semibold pr-3">${esc(m.item)}</td><td><input name="s-${i}" type="number" value="${m.s||0}" class="w-20 rounded-lg px-2 py-1.5 bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 tabular-nums" /></td><td><input name="l-${i}" type="number" value="${m.l||0}" class="w-20 rounded-lg px-2 py-1.5 bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 tabular-nums" /></td><td><input name="k-${i}" type="number" value="${m.k||0}" class="w-20 rounded-lg px-2 py-1.5 bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15 tabular-nums" /></td></tr>`).join('')}
+            </tbody>
+          </table>
+          <button type="submit" class="mt-4 px-5 py-2.5 rounded-xl bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark text-xs font-bold">${t('বাজারদর সংরক্ষণ করুন','Save Market Rates')}</button>
+        </form>`;
+      } else if (state.civicTab === 'feeders') {
+        content = `<div class="space-y-2.5">${state.data.feeders.map(f => `
+          <div class="bg-white dark:bg-[#10221F] p-4 rounded-2xl border border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <div><div class="font-bold text-sm">${esc(f.name)}</div><div class="text-xs text-inkMuted tabular-nums">On: <strong>${f.on}</strong> · Off: <strong>${f.off}</strong></div></div>
+            <button onclick="resetFeeder('${esc(f.id)}')" class="px-3 py-1.5 rounded-lg bg-sand dark:bg-[#152B27] text-xs font-semibold">${t('ভোট রিসেট','Reset Votes')}</button>
+          </div>
+        `).join('')}</div>`;
+      } else {
+        content = `<div class="grid lg:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-[#10221F] p-4 rounded-2xl border border-black/10 dark:border-white/10 space-y-2.5"><h3 class="font-bold text-sm">${t('নাগরিক অভিযোগ','Citizen Issues')} (${state.data.issues.length})</h3>
+            ${state.data.issues.map(i => `<div class="p-3 rounded-xl bg-parchment dark:bg-[#0B1C19] flex items-start justify-between gap-2"><div><span class="text-[10px] font-bold text-goldBrand tabular-nums">${esc(i.track)}</span><div class="font-bold text-xs mt-0.5">${esc(i.title)}</div></div><select onchange="setIssueStatus('${esc(i.id)}',this.value)" class="text-[11px] rounded-lg px-2 py-1 bg-white dark:bg-[#10221F] border border-black/10 dark:border-white/10">${['প্রাপ্ত','পর্যালোচনাধীন','সমাধান হয়েছে'].map(s=>`<option ${i.status===s?'selected':''}>${s}</option>`).join('')}</select></div>`).join('') || `<div class="text-xs text-inkMuted">Empty</div>`}
+          </div>
+          <div class="bg-white dark:bg-[#10221F] p-4 rounded-2xl border border-black/10 dark:border-white/10 space-y-2.5"><h3 class="font-bold text-sm">${t('টু-লেট তালিকা','To-Let Listings')} (${state.data.tolets.length})</h3>
+            ${state.data.tolets.map(tl => `<div class="p-3 rounded-xl bg-parchment dark:bg-[#0B1C19] flex items-center justify-between gap-2"><div><div class="font-bold text-xs">${esc(tl.title)}</div><div class="text-[11px] text-inkMuted tabular-nums">৳${tl.rent||0} · ${upName(tl.upazila)}</div></div><button onclick="confirmDelete(this, ()=>delCivic('tolets','${esc(tl.id)}'))" class="text-xs font-bold text-crimsonBrand">${t('মুছুন','Delete')}</button></div>`).join('') || `<div class="text-xs text-inkMuted">Empty</div>`}
+          </div>
+        </div>`;
+      }
+
+      document.getElementById('workspace').innerHTML = `
+        <div class="flex flex-wrap gap-2 mb-4">
+          ${cTabs.map(tb => `<button onclick="state.civicTab='${tb[0]}';renderCivic();" class="px-3.5 py-1.5 rounded-full text-xs font-bold border ${state.civicTab===tb[0]?'bg-tealBrand text-parchment border-tealBrand dark:bg-goldBrand dark:text-tealDark dark:border-goldBrand':'bg-white dark:bg-[#10221F] border-black/15 dark:border-white/15'}">${tb[1]}</button>`).join('')}
+        </div>
+        ${content}
+      `;
+    }
+
+    function delCivic(k, id) { state.data[k] = state.data[k].filter(x => x.id !== id); audit(`Deleted ${k} item ${id}`); renderCivic(); showToast(t('মুছে ফেলা হয়েছে','Deleted')); }
+    function toggleDocStatus(id) { const d = state.data.doctors.find(x => x.id === id); if (d) { d.running = !d.running; audit(`Toggled doctor ${d.name} → ${d.running?'Open':'Closed'}`); renderCivic(); } }
+    function adjOx(id, delta) { const o = state.data.oxygen.find(x => x.id === id); if (o) { o.count = Math.max(0, o.count + delta); persistStore(); renderCivic(); } }
+    function resetFeeder(id) { const f = state.data.feeders.find(x => x.id === id); if (f) { f.on = 0; f.off = 0; audit(`Reset feeder votes: ${f.name}`); renderCivic(); showToast(t('রিসেট সম্পন্ন','Votes reset')); } }
+    function setIssueStatus(id, st) { const i = state.data.issues.find(x => x.id === id); if (i) { i.status = st; audit(`Issue ${i.track} → ${st}`); showToast(t('আপডেট সম্পন্ন','Updated')); } }
+    function saveMarketRates(e) { e.preventDefault(); const fd = new FormData(e.target); state.data.market.forEach((m,i) => { m.s = parseInt(fd.get('s-'+i),10)||0; m.l = parseInt(fd.get('l-'+i),10)||0; m.k = parseInt(fd.get('k-'+i),10)||0; }); audit('Updated daily market rates'); showToast(t('বাজারদর সংরক্ষিত হয়েছে','Market rates saved')); }
+    function openDonorModal() { openModal(t('নতুন রক্তদাতা','Add Blood Donor'), `<form onsubmit="saveDonorModal(event)" class="space-y-3"><input name="name" required placeholder="নাম" class="w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"/><div class="grid grid-cols-2 gap-3"><select name="grp" class="rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15">${['O+','O-','A+','A-','B+','B-','AB+','AB-'].map(g=>`<option>${g}</option>`).join('')}</select><select name="upazila" class="rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"><option value="sadar">সদর</option><option value="lohagara">লোহাগড়া</option><option value="kalia">কালিয়া</option></select></div><input name="phone" placeholder="01XXXXXXXXX" class="w-full rounded-xl px-3 py-2.5 text-sm tabular-nums bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"/><input name="last" type="date" class="w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"/><button type="submit" class="w-full py-2.5 rounded-xl bg-crimsonBrand text-white font-bold text-sm">সংরক্ষণ</button></form>`); }
+    function saveDonorModal(e) { e.preventDefault(); const fd = new FormData(e.target); state.data.donors.unshift({ id:'d-'+Date.now(), name:fd.get('name').trim(), grp:fd.get('grp'), upazila:fd.get('upazila'), phone:fd.get('phone').trim(), last:fd.get('last'), showPhone:!!fd.get('phone').trim() }); audit('Added blood donor'); closeModal(); renderCivic(); showToast(t('রক্তদাতা যুক্ত হয়েছে','Donor added')); }
+    function openDocModal() { openModal(t('নতুন ডাক্তার চেম্বার','Add Doctor Chamber'), `<form onsubmit="saveDocModal(event)" class="space-y-3"><input name="name" required placeholder="ডাক্তারের নাম" class="w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"/><div class="grid grid-cols-2 gap-3"><input name="spec" required placeholder="বিশেষজ্ঞতা" class="rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"/><select name="upazila" class="rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"><option value="sadar">সদর</option><option value="lohagara">লোহাগড়া</option><option value="kalia">কালিয়া</option></select></div><input name="place" required placeholder="চেম্বার / হাসপাতাল" class="w-full rounded-xl px-3 py-2.5 text-sm bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15"/><button type="submit" class="w-full py-2.5 rounded-xl bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark font-bold text-sm">সংরক্ষণ</button></form>`); }
+    function saveDocModal(e) { e.preventDefault(); const fd = new FormData(e.target); state.data.doctors.unshift({ id:'dr-'+Date.now(), name:fd.get('name').trim(), spec:fd.get('spec').trim(), upazila:fd.get('upazila'), place:fd.get('place').trim(), running:true }); audit('Added doctor'); closeModal(); renderCivic(); showToast(t('ডাক্তার যুক্ত হয়েছে','Doctor added')); }
+
+    /* =====================================================================
+       9. MEDIA & CUSTOM UPLOADED PHOTOS
+       ===================================================================== */
+    function renderMedia() {
+      const st = getStorageStats();
+      const customEntries = Object.entries(state.data.customPhotos || {});
+      document.getElementById('workspace').innerHTML = `
+        <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h2 class="font-bold text-sm">${t('ব্রাউজার স্টোরেজ ব্যবহার', 'Browser Storage Quota')}</h2>
+            <span class="text-xs font-bold tabular-nums">${st.kb} KB / 5,120 KB (${st.pct}%)</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-sand dark:bg-[#152B27] overflow-hidden">
+            <div class="h-full rounded-full transition-all ${st.pct > 75 ? 'bg-crimsonBrand' : 'bg-emeraldBrand'}" style="width:${st.pct}%;"></div>
+          </div>
+          <p class="text-[11px] text-inkMuted mt-2">${t('বড় আকারের ছবিগুলো দীর্ঘমেয়াদে Cloudflare R2 বাথে আপলোড করা উত্তম।', 'For production scale, store uploaded photos in Cloudflare R2.')}</p>
+        </div>
+
+        <h3 class="font-bold text-sm mb-3">${t('কাস্টম আপলোডকৃত ছবিসমূহ','Custom Uploaded Place Photos')} (${customEntries.length})</h3>
+        ${customEntries.length ? `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${customEntries.map(([id, obj]) => `
+            <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 overflow-hidden shadow-sm">
+              <img src="${esc(safeUrl(obj.url))}" alt="" class="w-full h-40 object-cover bg-sand" onerror="this.remove()" />
+              <div class="p-3.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-xs truncate">${esc(obj.captionBn || id)}</div>
+                  <div class="text-[11px] text-inkMuted truncate">${esc(obj.credit || '')}</div>
+                </div>
+                <button onclick="confirmDelete(this, ()=>deleteCustomPhoto('${esc(id)}'))" class="px-2.5 py-1 rounded-lg bg-crimsonBrand/10 text-crimsonBrand text-xs font-bold shrink-0">${t('মুছুন','Delete')}</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>` : `<div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-10 text-center text-sm text-inkMuted">${t('কোনো কাস্টম ছবি আপলোড করা হয়নি।','No custom photos uploaded yet.')}</div>`}
+      `;
+    }
+
+    function deleteCustomPhoto(id) {
+      delete state.data.customPhotos[id];
+      audit(`Removed custom photo: ${id}`);
+      renderMedia();
+      showToast(t('ছবি মুছে ফেলা হয়েছে','Photo removed'));
+    }
+
+    /* =====================================================================
+       10. BACKUP, EXPORT & CLOUDFLARE WORKERS DEPLOY HELPERS
+       ===================================================================== */
+    function renderBackup() {
+      const wranglerSnippet = JSON.stringify({
+        "$schema": "./node_modules/wrangler/config-schema.json",
+        "name": "connect",
+        "compatibility_date": "2027-01-01",
+        "workers_dev": true,
+        "assets": { "directory": "./public", "html_handling": "auto-trailing-slash" }
+      }, null, 2);
+
+      document.getElementById('workspace').innerHTML = `
+        <div class="grid lg:grid-cols-2 gap-5">
+          <!-- Export & Import Card -->
+          <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm space-y-3">
+            <h2 class="font-bold text-base">${t('ডেটা ব্যাকআপ ও রিস্টোর', 'Backup & Restore Data')}</h2>
+            <p class="text-xs text-inkMuted">${t('যেকোনো সময় সম্পূর্ণ JSON ব্যাকআপ নামিয়ে রাখুন অথবা অন্য ডিভাইসের ব্যাকআপ এখানে ইম্পোর্ট করুন।', 'Download full JSON snapshot or import from another browser.')}</p>
+            <div class="grid sm:grid-cols-2 gap-2.5 pt-2">
+              <button onclick="exportJsonBackup()" class="py-2.5 px-4 rounded-xl bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark text-xs font-bold">↓ JSON ব্যাকআপ ডাউনলোড</button>
+              <button onclick="exportOfficialsCsv()" class="py-2.5 px-4 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold hover:bg-sandDeep">↓ সরকারি তালিকা CSV</button>
+              <button onclick="exportTransparencyCsv()" class="py-2.5 px-4 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold hover:bg-sandDeep">↓ উন্নয়ন ও ACW CSV</button>
+              <button onclick="downloadSitemapXml()" class="py-2.5 px-4 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold hover:bg-sandDeep">↓ sitemap.xml</button>
+            </div>
+            <div class="pt-4 border-t border-black/10 dark:border-white/10">
+              <label class="block text-xs font-bold mb-1.5">${t('JSON ব্যাকআপ ইম্পোর্ট করুন','Import JSON Backup')}</label>
+              <input type="file" accept="application/json" onchange="importJsonBackup(event)" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-goldBrand/20 file:text-copper dark:file:text-goldLight file:font-bold" />
+            </div>
+          </div>
+
+          <!-- Cloudflare Worker Deployment Card -->
+          <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm space-y-3">
+            <h2 class="font-bold text-base">${t('Cloudflare Workers ডিপ্লয়মেন্ট নোট', 'Cloudflare Workers Deploy')}</h2>
+            <p class="text-xs text-inkMuted">${t('এই ফাইলটি public/admin.html হিসেবে রেখে index.html এর সাথে একই connect প্রোজেক্টে ডিপ্লয় করুন।', 'Place this file at public/admin.html alongside public/index.html.')}</p>
+            <div class="p-3 rounded-xl bg-tealBrand text-parchment text-[11px] font-mono overflow-x-auto"><pre>${esc(wranglerSnippet)}</pre></div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="copyText(${JSON.stringify(wranglerSnippet)}, 'wrangler.jsonc কপি হয়েছে')" class="px-3.5 py-2 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold">Copy wrangler.jsonc</button>
+              <button onclick="copyText('https://connect.narail.workers.dev/admin.html', 'Admin URL কপি হয়েছে')" class="px-3.5 py-2 rounded-xl bg-sand dark:bg-[#152B27] text-xs font-bold">Copy Admin URL</button>
+            </div>
+          </div>
+
+          <!-- Future Backend Endpoint Config -->
+          <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm space-y-3">
+            <h2 class="font-bold text-base">${t('ভবিষ্যৎ Cloudflare D1 API এন্ডপয়েন্ট (ঐচ্ছিক)', 'Future D1 API Endpoint')}</h2>
+            <p class="text-xs text-inkMuted">${t('ভবিষ্যতে Worker API ও D1 ডেটাবেস চালু করলে API URL এখানে সংরক্ষণ করে রাখতে পারেন।', 'Store your future Worker API base URL when migrating from localStorage to D1.')}</p>
+            <form onsubmit="saveApiEndpoint(event)" class="flex gap-2">
+              <input name="ep" value="${esc(state.settings.apiEndpoint)}" placeholder="https://connect.narail.workers.dev/api" class="flex-1 rounded-xl px-3 py-2 text-xs bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark text-xs font-bold">Save</button>
+            </form>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="bg-crimsonBrand/5 rounded-2xl border border-crimsonBrand/30 p-5 space-y-3">
+            <h2 class="font-bold text-base text-crimsonBrand">${t('ডেঞ্জার জোন (ফ্যাক্টরি রিসেট)', 'Danger Zone')}</h2>
+            <p class="text-xs text-inkMuted">${t('শুধুমাত্র Super Admin বেসলাইন সিড ডেটা রিস্টোর করতে পারবেন। আগে ব্যাকআপ ডাউনলোড করে নিন।', 'Only Super Admin can reset local data to baseline seed.')}</p>
+            ${can('resetFactory') ? `<button onclick="confirmDelete(this, factoryReset, 'নিশ্চিত রিসেট করতে আবার ক্লিক করুন')" class="px-4 py-2.5 rounded-xl bg-crimsonBrand text-white text-xs font-bold">${t('ফ্যাক্টরি রিসেট করুন', 'Factory Reset Data')}</button>` : `<div class="text-xs font-semibold text-crimsonBrand">Super Admin role required.</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function saveApiEndpoint(e) {
+      e.preventDefault();
+      state.settings.apiEndpoint = new FormData(e.target).get('ep').trim();
+      saveSettings();
+      audit(`Updated API endpoint setting: ${state.settings.apiEndpoint || '(cleared)'}`);
+      showToast(t('API এন্ডপয়েন্ট সংরক্ষিত', 'API endpoint saved'));
+    }
+
+    function downloadBlob(content, mime, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = filename;
+      a.click();
+    }
+
+    function exportJsonBackup() {
+      downloadBlob(JSON.stringify(state.data, null, 2), 'application/json', 'narail-connect-backup.json');
+      audit('Exported JSON backup');
+      showToast(t('JSON ব্যাকআপ ডাউনলোড হচ্ছে', 'Downloading JSON backup'));
+    }
+
+    function exportOfficialsCsv() {
+      const rows = [['unit','role','upazila','cat','name','phone','address']];
+      state.data.reps.forEach(o => rows.push([o.unit, o.role, o.upazila, o.cat, o.name, o.phone, o.address]));
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
+      downloadBlob(csv, 'text/csv;charset=utf-8;', 'narail-officials.csv');
+      audit('Exported officials CSV');
+    }
+
+    function exportTransparencyCsv() {
+      const rows = [['type','id_or_track','upazila','title','status','progress_or_confirms']];
+      state.data.devProjects.forEach(d => rows.push(['DEV', d.id, d.upazila, d.bn, d.status, d.progress+'%']));
+      state.data.corruptionReports.forEach(c => rows.push(['ACW', c.track, c.upazila, c.titleBn, c.status, c.confirms]));
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
+      downloadBlob(csv, 'text/csv;charset=utf-8;', 'narail-transparency.csv');
+      audit('Exported transparency CSV');
+    }
+
+    function downloadSitemapXml() {
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://connect.narail.workers.dev/</loc></url>\n</urlset>`;
+      downloadBlob(xml, 'application/xml', 'sitemap.xml');
+      showToast('sitemap.xml ready for public/');
+    }
+
+    function importJsonBackup(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const candidate = parsed.data ? parsed.data : parsed;
+          state.data = normalizeData(candidate);
+          audit('Imported JSON backup file');
+          persistStore();
+          renderSidebar();
+          showToast(t('ব্যাকআপ সফলভাবে ইম্পোর্ট হয়েছে!', 'Backup imported successfully!'));
+          switchTab('overview');
+        } catch (err) {
+          showToast(t('ভুল JSON ফাইল!', 'Invalid JSON file!'));
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function factoryReset() {
+      state.data = JSON.parse(JSON.stringify(SEED_DATA));
+      audit('Factory reset executed by Super Admin');
+      persistStore();
+      renderSidebar();
+      renderBackup();
+      showToast(t('বেসলাইন ডেটা রিস্টোর সম্পন্ন', 'Data reset to baseline'));
+    }
+
+    /* =====================================================================
+       11. AUDIT LOG, ROLE PERMISSIONS & SETTINGS
+       ===================================================================== */
+    function renderSettings() {
+      const q = state.auditSearch.trim().toLowerCase();
+      const logs = state.data.auditLog.filter(l => !q || `${l.role} ${l.action} ${l.ts}`.toLowerCase().includes(q));
+
+      document.getElementById('workspace').innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Audit Log -->
+          <div class="lg:col-span-7 bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="font-bold text-base">${t('অডিট লগ', 'Audit Log')} (${logs.length})</h2>
+              <input value="${esc(state.auditSearch)}" oninput="state.auditSearch=this.value;renderSettings();" placeholder="${t('লগ খুঁজুন...','Filter logs...')}" class="rounded-xl px-3 py-1.5 text-xs bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" />
+            </div>
+            <div class="space-y-2 max-h-[420px] overflow-y-auto pr-1">
+              ${logs.map(l => `
+                <div class="p-3 rounded-xl bg-parchment dark:bg-[#0B1C19] border border-black/5 dark:border-white/10 text-xs flex items-start justify-between gap-2">
+                  <div><span class="font-bold text-copper dark:text-goldLight">${esc(l.role)}</span> · ${esc(l.action)}</div>
+                  <span class="text-[10px] text-inkMuted tabular-nums shrink-0">${esc(l.ts)}</span>
+                </div>
+              `).join('') || `<div class="text-xs text-inkMuted py-8 text-center">No matching logs.</div>`}
+            </div>
+          </div>
+
+          <!-- Roles & PIN Settings -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm">
+              <h2 class="font-bold text-sm mb-3">${t('রোল ও পারমিশন ম্যাট্রিক্স', 'Role Permissions')}</h2>
+              <table class="w-full text-[11px] text-left">
+                <thead><tr class="text-inkMuted border-b border-black/10 dark:border-white/10"><th class="pb-1.5">Role</th><th>Approve</th><th>Edit</th><th>Delete</th><th>Reset</th></tr></thead>
+                <tbody class="divide-y divide-black/10 dark:divide-white/10">
+                  ${Object.entries(ROLE_PERMS).map(([r, p]) => `<tr><td class="py-2 font-bold">${r}</td><td>${p.approveContent?'✓':'—'}</td><td>${p.editContent?'✓':'—'}</td><td>${p.deleteRecords?'✓':'—'}</td><td>${p.resetFactory?'✓':'—'}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            ${can('manageAdmins') ? `
+              <div class="bg-white dark:bg-[#10221F] rounded-2xl border border-black/10 dark:border-white/10 p-5 shadow-sm">
+                <h2 class="font-bold text-sm mb-2">${t('লোকাল ডেমো পিন পরিবর্তন', 'Update Local Demo PINs')}</h2>
+                <form onsubmit="saveCustomPins(event)" class="space-y-2.5 text-xs">
+                  ${Object.keys(DEFAULT_PINS).map(role => `
+                    <div class="flex items-center justify-between gap-2">
+                      <label class="font-semibold">${role}</label>
+                      <input name="pin-${esc(role)}" value="${esc(state.settings.customPins[role]||DEFAULT_PINS[role])}" minlength="4" maxlength="12" class="w-28 rounded-lg px-2.5 py-1.5 tabular-nums bg-parchment dark:bg-[#0B1C19] border border-black/15 dark:border-white/15" />
+                    </div>
+                  `).join('')}
+                  <button type="submit" class="w-full mt-2 py-2 rounded-xl bg-tealBrand dark:bg-goldBrand text-parchment dark:text-tealDark font-bold">Save PINs</button>
+                </form>
+              </div>
+            ` : ''}
+
+            <div class="bg-goldBrand/10 border border-goldBrand/30 rounded-2xl p-4 text-xs space-y-1.5">
+              <div class="font-bold text-copper dark:text-goldLight">${t('প্রোডাকশন নিরাপত্তা চেকলিস্ট', 'Production Security Checklist')}</div>
+              <ul class="list-disc pl-4 space-y-1 text-inkMuted dark:text-[#CBD5E1]">
+                <li>Cloudflare Dashboard → Zero Trust → Access এ গিয়ে <code>connect.narail.workers.dev/admin.html</code> লক করুন।</li>
+                <li>ইমেইল OTP দিয়ে শুধু অনুমোদিত অ্যাডমিনদের প্রবেশাধিকার দিন।</li>
+                <li>মাল্টি-ইউজার লাইভ সিঙ্কের জন্য Cloudflare D1 ডেটাবেস যুক্ত করুন।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveCustomPins(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      Object.keys(DEFAULT_PINS).forEach(r => {
+        const v = String(fd.get('pin-' + r) || '').trim();
+        if (v.length >= 4) state.settings.customPins[r] = v;
+      });
+      saveSettings();
+      audit('Updated local admin PIN settings');
+      showToast(t('নতুন পিন সংরক্ষিত হয়েছে', 'PINs updated locally'));
+    }
+
+    /* =====================================================================
+       MODAL & TWO-STEP INLINE CONFIRM HELPERS (NO alert / confirm)
+       ===================================================================== */
+    function openModal(title, bodyHtml) {
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
+          <div class="w-full max-w-xl max-h-[90vh] flex flex-col rounded-3xl bg-white dark:bg-[#10221F] border border-black/10 dark:border-white/15 shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-black/10 dark:border-white/10 flex items-center justify-between gap-2 shrink-0">
+              <h3 class="font-display font-bold text-lg">${title}</h3>
+              <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-sand dark:bg-[#152B27] hover:bg-sandDeep flex items-center justify-center text-sm font-bold" aria-label="Close">✕</button>
+            </div>
+            <div class="p-5 overflow-y-auto">${bodyHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+    function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
+
+    function confirmDelete(btn, callback, armedText) {
+      if (btn.dataset.armed === '1') {
+        callback();
+        return;
+      }
+      const orig = btn.textContent;
+      btn.dataset.armed = '1';
+      btn.textContent = armedText || t('নিশ্চিত?', 'Confirm?');
+      btn.classList.add('ring-2', 'ring-crimsonBrand');
+      setTimeout(() => {
+        if (btn && btn.isConnected) {
+          btn.dataset.armed = '0';
+          btn.textContent = orig;
+          btn.classList.remove('ring-2', 'ring-crimsonBrand');
+        }
+      }, 3500);
+    }
+
+    function tickClock() {
+      try {
+        document.getElementById('headerClock').textContent = new Intl.DateTimeFormat(
+          state.lang === 'bn' ? 'bn-BD' : 'en-GB',
+          { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }
+        ).format(new Date());
+      } catch {}
+    }
+
+    // Real-time cross-tab sync with index.html when hosted on the same domain
+    window.addEventListener('storage', e => {
+      if (e.key === STORE_KEY && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          state.data = normalizeData(parsed.data);
+          if (state.session) {
+            renderSidebar();
+            renderWorkspace();
+            showToast(t('মূল সাইট থেকে নতুন ডেটা সিঙ্ক হয়েছে', 'Synced latest changes from main site'));
+          }
+        } catch {}
+      }
+    });
+
+    // Redraw D3 charts responsively on resize
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      if (!state.session || state.tab !== 'overview') return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderOverviewCharts, 200);
+    });
+
+    // Escape closes modals
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Boot application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSettings();
+      const foundExisting = loadStore();
+      applyThemeAndLang();
+      document.getElementById('loginDataBadge').textContent = foundExisting
+        ? t('মূল সাইটের ডেটা পাওয়া গেছে ✓', 'Linked to main site store ✓')
+        : t('ডেমো সিড ডেটা চালু', 'Loaded demo seed data');
+
+      tickClock();
+      setInterval(tickClock, 30000);
+
+      // Restore active session in current tab if refreshed
+      try {
+        const savedSess = sessionStorage.getItem('nc_admin_session');
+        if (savedSess) {
+          state.session = JSON.parse(savedSess);
+          enterApp();
+        }
+      } catch {}
+    });
+  </script>
+</body>
+</html>
